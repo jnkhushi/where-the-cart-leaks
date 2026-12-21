@@ -1,0 +1,14 @@
+{
+ "2019-10": {
+  "csv_gz_bytes": 1741928540,
+  "days": 31,
+  "file": "2019-Oct.csv.gz",
+  "first_event": "2019-10-01 00:00:00",
+  "last_event": "2019-10-31 23:59:59",
+  "month": "2019-10",
+  "parquet_bytes": 708098984,
+  "parquet_files": 31,
+  "rows": 42448764,
+  "seconds": 55.8
+ }
+}
