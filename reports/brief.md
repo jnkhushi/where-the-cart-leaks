@@ -43,7 +43,7 @@ Purchases are logged on every other day, so October and November can still be co
 
 Most products are lost before the cart, which is normal browsing. The cart step is the better target: these shoppers have shown intent, and more than half of what they pick is not bought in that visit.
 
-**Speed.** Of the carts bought within a week, 83% are bought within 5 minutes and 94% within an hour. After an hour, a cart rarely recovers without something changing.
+**Speed.** Of the carts bought within a week, 83% are bought within 5 minutes and 94% within an hour. Only 6% of them are bought later than that, which is why a cart unbought for an hour is treated as stalled here.
 
 ## 6. Which shoppers and products
 
@@ -62,7 +62,7 @@ even if nothing changed: the data starts on 1 October, so the first weeks collec
 
 | Hypothesis | What would refute it | Result | Limits |
 |---|---|---|---|
-| H1. Expensive products leak more | Equal or higher completion at high prices | **Refuted at the cart.** 52% at 500 and over against 35% under 50. Within a category, price quartiles usually differ by a few points, in no consistent direction. View-to-cart is lower at 500 and over (3.9% against 5.4% under 50), but does not fall steadily with price | Price bands differ in products; most expensive carts are phones |
+| H1. Expensive products leak more | Equal or higher completion at high prices | **Refuted at the cart.** 52% at 500 and over against 35% under 50. Within a category, price quartiles usually differ by a few points, in no consistent direction. View-to-cart is lower at 500 and over (3.9% against 5.4% under 50), but does not fall steadily with price | Price bands differ in products; 76% of carts at 500 and over are smartphones |
 | H2. Expensive carts hold more of the abandoned value | A value share close to their share of carts | **Supported.** 14% of carts, 50% of abandoned value | Follows partly from arithmetic: expensive items are worth more |
 | H3. New and returning users differ | Overlapping rates, or a gap that vanishes within category | **Supported.** Holds in every category for past buyers | Past buyers may simply have more intent. History before October is unseen |
 | H4. Missing brand or category goes with weaker conversion | No gap at the same category mix | **Supported as an association.** 8.5 points for brand, 6.6 at the same category mix | Unbranded products may differ in quality or stock |

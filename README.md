@@ -30,7 +30,7 @@ fell from 48% to 35%. Most of that is a logging change plus a purchase outage on
 | New and returning users differ | **Supported, and the largest gap** | Bought before: 62%. New: 42%. Visited before but never bought: 30%. The gap to past buyers holds in every category |
 | Missing brand or category goes with weaker conversion | **Supported as an association** | Products with no brand complete 8.5 points less often, or 6.6 points at the same category mix. Brand may stand in for other product differences |
 
-**Carts are bought quickly or not at all.** 83% of the purchases made within a week happen within 5 minutes of the cart, and 94% within an hour.
+**Most carts that get bought are bought quickly.** 83% of the purchases made within a week happen within 5 minutes of the cart, and 94% within an hour.
 
 ![Returns](reports/figures/returns.png)
 
