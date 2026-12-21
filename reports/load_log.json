@@ -6,9 +6,21 @@
   "first_event": "2019-10-01 00:00:00",
   "last_event": "2019-10-31 23:59:59",
   "month": "2019-10",
-  "parquet_bytes": 708098984,
+  "parquet_bytes": 708313845,
   "parquet_files": 31,
   "rows": 42448764,
-  "seconds": 55.8
+  "seconds": 58.3
+ },
+ "2019-11": {
+  "csv_gz_bytes": 2890421023,
+  "days": 30,
+  "file": "2019-Nov.csv.gz",
+  "first_event": "2019-11-01 00:00:00",
+  "last_event": "2019-11-30 23:59:59",
+  "month": "2019-11",
+  "parquet_bytes": 1150234867,
+  "parquet_files": 30,
+  "rows": 67501979,
+  "seconds": 91.1
  }
 }

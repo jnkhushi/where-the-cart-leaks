@@ -1,0 +1,105 @@
+# Where the cart leaks
+
+![Executive summary](reports/figures/summary.png)
+
+**Question.** Where does an online store lose the most purchases between viewing a product, adding it to the cart and buying it, what is that worth, and
+what should the product team test first?
+
+**Answer.** Test a saved-cart reminder shown when a shopper comes back. Of the shoppers who left a cart unbought for an hour, 59% returned within a week, and only
+18% of those bought. Do not start with instalment or price messaging for expensive products: expensive carts convert better than cheap ones here.
+
+The data is 110 million real events from a large multi-category store, October and November 2019 ([REES46](docs/data_source.md)).
+It shows where shoppers drop out, not why. The test is designed but has not been run.
+
+## The first finding was about the data
+
+![Cart logging](reports/figures/tracking_break.png)
+
+Until 8 November the store logged a cart for fewer than 6 in 10 purchases. A dashboard built on the raw months would report that cart-to-purchase
+fell from 48% to 35%. Most of that is a logging change plus a purchase outage on 15 November. All cart results below therefore use 8–13 and 18–30 November, when 96% to
+99% of purchases have a logged cart. The [data-quality report](reports/data_quality.md) covers every other rule.
+
+## Where carts leak
+
+![Segments](reports/figures/segments.png)
+
+| Starting hypothesis | Result | Evidence (clean window, same session) |
+|---|---|---|
+| Expensive products leak more | **Not supported at the cart** | Products at 500 and over: 52% of carted products bought. Under 50: 35%. Within a category, price makes little difference |
+| Expensive carts hold more abandoned value | **Supported** | Products at 500 and over are 14% of carts and 50% of abandoned value |
+| New and returning users differ | **Supported, and the largest gap** | Bought before: 62%. New: 42%. Visited before but never bought: 30%. The gap to past buyers holds in every category |
+| Missing brand or category goes with weaker conversion | **Supported as an association** | Products with no brand complete 8.5 points less often, or 6.6 points at the same category mix. Brand may stand in for other product differences |
+
+**Carts are bought quickly or not at all.** 83% of the purchases made within a week happen within 5 minutes of the cart, and 94% within an hour.
+
+![Returns](reports/figures/returns.png)
+
+## What it could be worth
+
+Carts from 18–23 November left **25.5M** unbought after a week, excluding shoppers who bought a similar product instead. That is a ceiling, not lost revenue: people also use carts to
+compare and save. The reachable part is the 48,377 shoppers who came back and still did not buy.
+
+| If this share of them bought (scenario) | Extra buyers per week | Value per week | Lift needed in the test metric |
+|---|---|---|---|
+| 1% | 564 | 0.13M | 5% |
+| 5% | 2,822 | 0.63M | 23% |
+| 10% | 5,644 | 1.26M | 46% |
+| 15% | 8,466 | 1.89M | 70% |
+
+Value uses the average price of the purchases returning shoppers do make (223). The data does not state its currency. I would plan on the first row; the others need
+unusually large lifts.
+
+## The proposed test
+
+On the first return visit, show the saved cart with current prices and a checkout button. Split shoppers 50/50 by user. The primary metric is the share who buy a
+carted product or one in the same category within 7 days, now 17.7%. Detecting a 5% relative lift needs **29,665 shoppers per group**. Traffic measured here (68,618
+eligible shoppers a week) would supply that in under a week, but the test should run two full weeks. Late November is peak season, so re-measure first.
+Full design in the [brief](reports/brief.md); events in the [tracking specification](docs/tracking_spec.md).
+
+## Did conversion change in November?
+
+![Decomposition](reports/figures/waterfall.png)
+
+Using purchases by any path, which the logging change does not affect, conversion of viewed products fell from 2.49% to 2.06%. Almost all of it is lower conversion within the same category
+and price band, not a different mix. This is a season comparison. Shoppers may have waited for the sale, and nothing here points to a product change.
+
+## Limits
+
+- No order ID, device, traffic source, location, currency, stock or delivery cost. The store may already show saved carts; the data cannot tell.
+- User types describe who converts. They do not show that having bought before *causes* completion.
+- "New" means not seen since 1 October. Longer histories are invisible, and early purchase cohorts look more loyal than they are.
+- Return visits are measured on six clean days, 18–23 November.
+
+## Read more
+
+[Product analytics brief](reports/brief.md) ([PDF](reports/brief.pdf)) · [Metric dictionary](docs/metric_dictionary.md) · [Methodology](docs/methodology.md) ·
+[Mixpanel mapping](docs/mixpanel_reconciliation.md) (guide only, not run) · [Tableau plan](docs/tableau_plan.md) (extracts ready, not published) ·
+[Interview preparation](docs/interview_prep.md)
+
+## Reproduce it
+
+![Method](reports/figures/method.png)
+
+Needs Python 3.12 and about 20 GB of free disk. The download is 4.6 GB. A full run was tested on a laptop with 8 GB of RAM.
+
+```
+python -m venv .venv
+.venv\Scripts\activate              # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python run_all.py                   # download, convert, query, analyse, draw
+python run_all.py --skip-build      # rerun the analysis on data already converted
+python -m pytest
+```
+
+Set `CARTLEAKS_MEMORY` (default `2GB`) and `CARTLEAKS_THREADS` (default 4) to suit your machine.
+
+| SQL file | Question |
+|---|---|
+| `00_build_base`, `00_data_quality` | Which records can be used? |
+| `01_metric_definitions` | How do user and session conversion differ? |
+| `02_funnel_strict` | How many viewed products reach the cart and are then bought, in order? |
+| `03_segment_funnel` | Which categories, prices, brands and users leak most? |
+| `04_time_to_purchase_and_abandoned_cart` | How fast do carts convert, what do the rest hold, and do shoppers return? |
+| `05_cohorts_and_retention` | Do first-time buyers come back within 30 days? |
+| `06_october_november_mix_and_rates` | Did shoppers change, or what they looked at? |
+| `07_sensitivity_and_validation` | Do the findings survive other choices? |

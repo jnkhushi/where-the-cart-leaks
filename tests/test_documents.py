@@ -1,0 +1,61 @@
+"""Numbers quoted in the documents must equal the computed results."""
+import re
+
+import pandas as pd
+import pytest
+
+from cartleaks.config import ROOT
+
+DOCS = ["README.md", "reports/brief.md", "reports/data_quality.md", "docs/interview_prep.md", "docs/methodology.md"]
+
+
+@pytest.fixture(scope="module")
+def quoted(results):
+    r = results
+    seg = pd.DataFrame(r["segments"]).set_index("segment")
+    o = pd.DataFrame(r["return_opportunity"]).set_index("user_group")
+    al, t, e = o.loc["All"], r["decomposition"]["totals"], r["experiment"]
+    ab = pd.DataFrame(r["abandoned_by_price"]).set_index("price_band")
+    top = ab.loc["5. 500 and over"]
+    p0 = lambda v: f"{v * 100:.0f}%"
+    p1 = lambda v: f"{v * 100:.1f}%"
+    p2 = lambda v: f"{v * 100:.2f}%"
+    time = pd.DataFrame(r["time_to_purchase"]).set_index("band").share_of_purchases
+    value = next(a["value"] for a in r["abandoned_value"] if a["outcome"] == "abandoned")
+    core = [p0(al.return_rate), p0(al.recovery_rate_among_returners), p0(seg.rate["Bought before"]), p0(seg.rate["Visited before"]),
+            f"{e['n_per_arm_5pct']:,}", f"{value / 1e6:.1f}M", f"{al.returned_users - al.recovered_users:,.0f}",
+            p0(seg.rate["5. 500 and over"]), p0(seg.rate["1. Under 50"])]
+    shares = [f"{p0(top.carts / ab.carts.sum())} of carts", f"{p0(top.abandoned_value / ab.abandoned_value.sum())} of abandoned value",
+              p0(time["5 minutes"]), p0(time["1 hour"]), p2(t["before"]), p2(t["after"]), f"{round(e['eligible_per_week']):,}", p1(e["baseline"]),
+              f"{r['brand_gap']['raw'] * 100:.1f} points", f"{r['brand_gap']['adjusted'] * 100:.1f}"]
+    rows = [f"| {s['recovery']:.0%} | {s['extra_buyers_per_week']:,.0f} | {s['value_per_week'] / 1e6:.2f}M | {s['implied_relative_lift']:.0%} |" for s in r["scenarios"]]
+    g = r["gaps"][0]
+    conv = pd.DataFrame(r["conversion"]).set_index(["unit", "period"]).conversion
+    clean = seg[seg.dimension == "user_type"]
+    brief = [f"{clean.n_viewed.sum():,}", f"{clean.n_carted.sum():,}", f"{clean.n_bought.sum():,}", p1(clean.n_bought.sum() / clean.n_carted.sum()),
+             f"{g['difference'] * 100:.1f} points (95% interval {g['lo'] * 100:.1f} to {g['hi'] * 100:.1f})",
+             p1(conv["session", "clean"]) + " of sessions", p1(conv["user", "clean"]) + " of users",
+             f"{abs(t['mix']) * 100:.2f} points", f"{abs(t['rate']) * 100:.2f} points", *[f"{s['n_per_arm']:,}" for s in e["sizes"]],
+             p0(o.stalled_users["Never bought in the data"] / al.stalled_users), f"({p1(seg.view_to_cart['5. 500 and over'])} against {p1(seg.view_to_cart['1. Under 50'])}",
+             p0(min(k["repeat_rate_30d"] for k in r["cohorts"] if k["repeat_rate_30d"])), p0(max(k["repeat_rate_30d"] for k in r["cohorts"] if k["repeat_rate_30d"]))]
+    q = r["quality"]
+    v, tt, ph = q["volume_checks"][0], pd.DataFrame(q["totals_by_type"]), pd.DataFrame(q["purchase_history_checks"])
+    dq = [f"{v[k]:,.0f}" for k in ("event_rows", "users", "sessions", "repeated_rows", "bot_events", "sessions_over_24h")]
+    dq += [f"{tt[k].sum():,}" for k in ("zero_price", "price_2500_plus", "no_category_code", "no_brand", "no_session")]
+    dq += [f"{ph[k].sum():,}" for k in ("without_prior_view", "without_prior_cart")]
+    dq += [f"| {p1(s['cart_to_purchase'])} | {p1(s['under_100'])} | {p1(s['from_100'])} |" for s in r["sensitivity"][1:]]
+    return {"README.md": core + shares + rows, "reports/brief.md": core + shares + rows + brief, "reports/data_quality.md": dq,
+            "docs/interview_prep.md": core[:9] + [f"{r['brand_gap']['adjusted'] * 100:.1f} at the same"], "docs/methodology.md": [p0(time["1 hour"])]}
+
+
+@pytest.mark.parametrize("doc", DOCS)
+def test_quoted_numbers_match_results(doc, quoted):
+    text = " ".join((ROOT / doc).read_text(encoding="utf-8").split())
+    assert not [q for q in quoted[doc] if q not in text]
+
+
+@pytest.mark.parametrize("doc", DOCS)
+def test_local_links_exist(doc):
+    path = ROOT / doc
+    links = [x for x in re.findall(r"\]\(([^)#]+)\)", path.read_text(encoding="utf-8")) if not x.startswith("http")]
+    assert not [x for x in links if not (path.parent / x).exists()]

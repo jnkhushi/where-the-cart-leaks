@@ -1,0 +1,2586 @@
+{
+ "seed": 20191001,
+ "n_boot": 2000,
+ "quality": {
+  "totals_by_type": [
+   {
+    "month": "2019-10",
+    "event_type": "cart",
+    "event_rows": 926516,
+    "zero_price": 150,
+    "price_2500_plus": 84,
+    "no_category_code": 105726,
+    "no_brand": 18806,
+    "no_session": 2,
+    "min_price": 0.0,
+    "median_price": 197.04,
+    "max_price": 2574.04
+   },
+   {
+    "month": "2019-10",
+    "event_type": "purchase",
+    "event_rows": 742849,
+    "zero_price": 0,
+    "price_2500_plus": 138,
+    "no_category_code": 173425,
+    "no_brand": 58214,
+    "no_session": 0,
+    "min_price": 0.77,
+    "median_price": 179.84,
+    "max_price": 2574.07
+   },
+   {
+    "month": "2019-10",
+    "event_type": "view",
+    "event_rows": 40779399,
+    "zero_price": 68523,
+    "price_2500_plus": 64597,
+    "no_category_code": 13236458,
+    "no_brand": 6035988,
+    "no_session": 0,
+    "min_price": 0.0,
+    "median_price": 161.34,
+    "max_price": 2574.07
+   },
+   {
+    "month": "2019-11",
+    "event_type": "cart",
+    "event_rows": 3028930,
+    "zero_price": 4408,
+    "price_2500_plus": 1465,
+    "no_category_code": 826493,
+    "no_brand": 258242,
+    "no_session": 10,
+    "min_price": 0.0,
+    "median_price": 168.7,
+    "max_price": 2574.07
+   },
+   {
+    "month": "2019-11",
+    "event_type": "purchase",
+    "event_rows": 916939,
+    "zero_price": 0,
+    "price_2500_plus": 421,
+    "no_category_code": 234218,
+    "no_brand": 73273,
+    "no_session": 0,
+    "min_price": 0.77,
+    "median_price": 169.96,
+    "max_price": 2574.07
+   },
+   {
+    "month": "2019-11",
+    "event_type": "view",
+    "event_rows": 63556110,
+    "zero_price": 183680,
+    "price_2500_plus": 151835,
+    "no_category_code": 20837460,
+    "no_brand": 8886720,
+    "no_session": 0,
+    "min_price": 0.0,
+    "median_price": 165.0,
+    "max_price": 2574.07
+   }
+  ],
+  "volume_checks": [
+   {
+    "users": 5316649.0,
+    "sessions": 23017602.0,
+    "sessions_over_24h": 38168.0,
+    "events_in_long_sessions": 204745.0,
+    "event_rows": 109950743.0,
+    "repeated_rows": 130739.0,
+    "bot_events": 172914.0,
+    "bot_users": 83
+   }
+  ],
+  "purchase_history_checks": [
+   {
+    "month": "2019-10",
+    "purchased_pairs": 690338,
+    "without_prior_view": 2629,
+    "without_prior_cart": 386311
+   },
+   {
+    "month": "2019-11",
+    "purchased_pairs": 857701,
+    "without_prior_view": 15252,
+    "without_prior_cart": 145326
+   }
+  ]
+ },
+ "strict_funnel": [
+  {
+   "month": "2019-10",
+   "unit": "product in a session",
+   "viewed": 27712432,
+   "carted": 625298,
+   "bought_after_cart": 302963,
+   "bought_any_path": 688897
+  },
+  {
+   "month": "2019-11",
+   "unit": "product in a session",
+   "viewed": 41698410,
+   "carted": 2030214,
+   "bought_after_cart": 703918,
+   "bought_any_path": 847164
+  },
+  {
+   "month": "2019-10",
+   "unit": "session",
+   "viewed": 9225332,
+   "carted": 570439,
+   "bought_after_cart": 284335,
+   "bought_any_path": 628232
+  },
+  {
+   "month": "2019-11",
+   "unit": "session",
+   "viewed": 13683090,
+   "carted": 1725265,
+   "bought_after_cart": 637082,
+   "bought_any_path": 764423
+  },
+  {
+   "month": "2019-10",
+   "unit": "user",
+   "viewed": 3021229,
+   "carted": 336035,
+   "bought_after_cart": 178097,
+   "bought_any_path": 346625
+  },
+  {
+   "month": "2019-11",
+   "unit": "user",
+   "viewed": 3692603,
+   "carted": 822052,
+   "bought_after_cart": 378794,
+   "bought_any_path": 438148
+  }
+ ],
+ "conversion": [
+  {
+   "period": "clean",
+   "unit": "session",
+   "viewers": 7890964,
+   "carters": 844440.0,
+   "bought_after_cart": 395206.0,
+   "buyers": 400555.0,
+   "conversion": 0.05076122511774227,
+   "view_to_cart": 0.10701354105784794,
+   "cart_to_purchase": 0.468009568471413
+  },
+  {
+   "period": "november_before_cart_logging",
+   "unit": "session",
+   "viewers": 2525229,
+   "carters": 89238.0,
+   "bought_after_cart": 47466.0,
+   "buyers": 144684.0,
+   "conversion": 0.05729539776392557,
+   "view_to_cart": 0.035338577214185325,
+   "cart_to_purchase": 0.5319034492032542
+  },
+  {
+   "period": "october",
+   "unit": "session",
+   "viewers": 9225680,
+   "carters": 570439.0,
+   "bought_after_cart": 284335.0,
+   "buyers": 628522.0,
+   "conversion": 0.06812744426427103,
+   "view_to_cart": 0.061831648182031025,
+   "cart_to_purchase": 0.4984494398174038
+  },
+  {
+   "period": "outage_and_sale",
+   "unit": "session",
+   "viewers": 3268277,
+   "carters": 791610.0,
+   "bought_after_cart": 194424.0,
+   "buyers": 221863.0,
+   "conversion": 0.06788378096471015,
+   "view_to_cart": 0.24221019209816058,
+   "cart_to_purchase": 0.24560579073028385
+  },
+  {
+   "period": "clean",
+   "unit": "user",
+   "viewers": 2801936,
+   "carters": 485928.0,
+   "bought_after_cart": 240706.0,
+   "buyers": 243669.0,
+   "conversion": 0.08696451310807955,
+   "view_to_cart": 0.17342580273068336,
+   "cart_to_purchase": 0.4953532210533248
+  },
+  {
+   "period": "november_before_cart_logging",
+   "unit": "user",
+   "viewers": 1235488,
+   "carters": 67595.0,
+   "bought_after_cart": 36567.0,
+   "buyers": 102528.0,
+   "conversion": 0.08298583231888938,
+   "view_to_cart": 0.05471117485560362,
+   "cart_to_purchase": 0.5409719653820548
+  },
+  {
+   "period": "october",
+   "unit": "user",
+   "viewers": 3021229,
+   "carters": 336035.0,
+   "bought_after_cart": 178097.0,
+   "buyers": 347040.0,
+   "conversion": 0.11486716167493427,
+   "view_to_cart": 0.11122460429182958,
+   "cart_to_purchase": 0.5299953873852427
+  },
+  {
+   "period": "outage_and_sale",
+   "unit": "user",
+   "viewers": 1112400,
+   "carters": 415802.0,
+   "bought_after_cart": 145517.0,
+   "buyers": 163670.0,
+   "conversion": 0.14713232650125854,
+   "view_to_cart": 0.3737882056814096,
+   "cart_to_purchase": 0.3499670516255333
+  }
+ ],
+ "segments": [
+  {
+   "dimension": "brand_tier",
+   "segment": "No brand recorded",
+   "n_viewed": 3028682,
+   "n_carted": 91682,
+   "n_bought": 34180,
+   "view_to_cart": 0.03027125330424257,
+   "cart_to_purchase": 0.3728103662660064,
+   "view_to_purchase": 0.01128543703168573,
+   "lost_after_cart": 57502,
+   "value_lost_after_cart": 6935643.99,
+   "users": 63400,
+   "rate": 0.3728103662660064,
+   "lo": 0.3688786895166241,
+   "hi": 0.376918235552846
+  },
+  {
+   "dimension": "brand_tier",
+   "segment": "Other brands",
+   "n_viewed": 11994298,
+   "n_carted": 447697,
+   "n_bought": 173673,
+   "view_to_cart": 0.037325819318479496,
+   "cart_to_purchase": 0.38792531555940735,
+   "view_to_purchase": 0.014479630237634582,
+   "lost_after_cart": 274024,
+   "value_lost_after_cart": 37852484.6,
+   "users": 255173,
+   "rate": 0.38792531555940735,
+   "lo": 0.38588080765466354,
+   "hi": 0.3899835024200471
+  },
+  {
+   "dimension": "brand_tier",
+   "segment": "Top 5 brands",
+   "n_viewed": 6407681,
+   "n_carted": 427753,
+   "n_bought": 226742,
+   "view_to_cart": 0.06675628827340188,
+   "cart_to_purchase": 0.5300769369238789,
+   "view_to_purchase": 0.035385968808372324,
+   "lost_after_cart": 201011,
+   "value_lost_after_cart": 81264306.24,
+   "users": 233093,
+   "rate": 0.5300769369238789,
+   "lo": 0.5276328486061942,
+   "hi": 0.5324536706186337
+  },
+  {
+   "dimension": "main_category",
+   "segment": "(none)",
+   "n_viewed": 7396453,
+   "n_carted": 311725,
+   "n_bought": 113855,
+   "view_to_cart": 0.042145201220098336,
+   "cart_to_purchase": 0.36524179966316467,
+   "view_to_purchase": 0.015393189140794919,
+   "lost_after_cart": 197870,
+   "value_lost_after_cart": 20370772.12,
+   "users": 178114,
+   "rate": 0.36524179966316467,
+   "lo": 0.36272679841467176,
+   "hi": 0.3676611430064033
+  },
+  {
+   "dimension": "main_category",
+   "segment": "accessories",
+   "n_viewed": 150665,
+   "n_carted": 2961,
+   "n_bought": 1041,
+   "view_to_cart": 0.01965287226628613,
+   "cart_to_purchase": 0.3515704154002026,
+   "view_to_purchase": 0.006909368466465337,
+   "lost_after_cart": 1920,
+   "value_lost_after_cart": 82802.69,
+   "users": 2012,
+   "rate": 0.3515704154002026,
+   "lo": 0.32953765222042913,
+   "hi": 0.3740991405539076
+  },
+  {
+   "dimension": "main_category",
+   "segment": "apparel",
+   "n_viewed": 1150588,
+   "n_carted": 19746,
+   "n_bought": 6915,
+   "view_to_cart": 0.017161659951259702,
+   "cart_to_purchase": 0.35019750835612273,
+   "view_to_purchase": 0.006009970554186207,
+   "lost_after_cart": 12831,
+   "value_lost_after_cart": 1036974.9,
+   "users": 12669,
+   "rate": 0.35019750835612273,
+   "lo": 0.34144929958133285,
+   "hi": 0.3595602933967175
+  },
+  {
+   "dimension": "main_category",
+   "segment": "appliances",
+   "n_viewed": 2206650,
+   "n_carted": 94032,
+   "n_bought": 40139,
+   "view_to_cart": 0.042613010672286046,
+   "cart_to_purchase": 0.4268653224434235,
+   "view_to_purchase": 0.01819001654091043,
+   "lost_after_cart": 53893,
+   "value_lost_after_cart": 9333716.69,
+   "users": 59441,
+   "rate": 0.4268653224434235,
+   "lo": 0.4224555011907198,
+   "hi": 0.43100177396437317
+  },
+  {
+   "dimension": "main_category",
+   "segment": "auto",
+   "n_viewed": 384336,
+   "n_carted": 11702,
+   "n_bought": 4848,
+   "view_to_cart": 0.03044731693101869,
+   "cart_to_purchase": 0.4142881558707913,
+   "view_to_purchase": 0.012613962782565255,
+   "lost_after_cart": 6854,
+   "value_lost_after_cart": 845757.71,
+   "users": 8115,
+   "rate": 0.4142881558707913,
+   "lo": 0.4030475197579888,
+   "hi": 0.4253750802509895
+  },
+  {
+   "dimension": "main_category",
+   "segment": "computers",
+   "n_viewed": 1320099,
+   "n_carted": 37964,
+   "n_bought": 15619,
+   "view_to_cart": 0.02875844917691779,
+   "cart_to_purchase": 0.41141607839005373,
+   "view_to_purchase": 0.011831688380947187,
+   "lost_after_cart": 22345,
+   "value_lost_after_cart": 8239606.9,
+   "users": 23245,
+   "rate": 0.41141607839005373,
+   "lo": 0.404489140164221,
+   "hi": 0.41863568533221807
+  },
+  {
+   "dimension": "main_category",
+   "segment": "construction",
+   "n_viewed": 331779,
+   "n_carted": 10350,
+   "n_bought": 3679,
+   "view_to_cart": 0.031195464450733772,
+   "cart_to_purchase": 0.35545893719806765,
+   "view_to_purchase": 0.011088706639057927,
+   "lost_after_cart": 6671,
+   "value_lost_after_cart": 860804.68,
+   "users": 6939,
+   "rate": 0.35545893719806765,
+   "lo": 0.34444887870320207,
+   "hi": 0.3668670844558347
+  },
+  {
+   "dimension": "main_category",
+   "segment": "electronics",
+   "n_viewed": 7471893,
+   "n_carted": 456281,
+   "n_bought": 240372,
+   "view_to_cart": 0.06106631880301284,
+   "cart_to_purchase": 0.5268069457198524,
+   "view_to_purchase": 0.03217016089496999,
+   "lost_after_cart": 215909,
+   "value_lost_after_cart": 82850160.25,
+   "users": 244153,
+   "rate": 0.5268069457198524,
+   "lo": 0.5245488163050788,
+   "hi": 0.5291113276385007
+  },
+  {
+   "dimension": "main_category",
+   "segment": "furniture",
+   "n_viewed": 620141,
+   "n_carted": 11372,
+   "n_bought": 4093,
+   "view_to_cart": 0.01833776512115793,
+   "cart_to_purchase": 0.35991909954273654,
+   "view_to_purchase": 0.006600111910033363,
+   "lost_after_cart": 7279,
+   "value_lost_after_cart": 1575643.25,
+   "users": 7977,
+   "rate": 0.35991909954273654,
+   "lo": 0.3488757055023756,
+   "hi": 0.37134104462108836
+  },
+  {
+   "dimension": "main_category",
+   "segment": "kids",
+   "n_viewed": 302119,
+   "n_carted": 8302,
+   "n_bought": 3092,
+   "view_to_cart": 0.02747923831337983,
+   "cart_to_purchase": 0.3724403758130571,
+   "view_to_purchase": 0.01023437784449174,
+   "lost_after_cart": 5210,
+   "value_lost_after_cart": 474203.24,
+   "users": 5648,
+   "rate": 0.3724403758130571,
+   "lo": 0.3589123325727535,
+   "hi": 0.38553804476590653
+  },
+  {
+   "dimension": "main_category",
+   "segment": "sport",
+   "n_viewed": 80265,
+   "n_carted": 1867,
+   "n_bought": 653,
+   "view_to_cart": 0.02326044976016944,
+   "cart_to_purchase": 0.3497589716122121,
+   "view_to_purchase": 0.00813555098735439,
+   "lost_after_cart": 1214,
+   "value_lost_after_cart": 351552.14,
+   "users": 1285,
+   "rate": 0.3497589716122121,
+   "lo": 0.3195038988605224,
+   "hi": 0.3816849328398283
+  },
+  {
+   "dimension": "price_band",
+   "segment": "1. Under 50",
+   "n_viewed": 4243536,
+   "n_carted": 230482,
+   "n_bought": 80787,
+   "view_to_cart": 0.05431366671568239,
+   "cart_to_purchase": 0.35051327218611433,
+   "view_to_purchase": 0.01903766104493988,
+   "lost_after_cart": 149695,
+   "value_lost_after_cart": 4309303.55,
+   "users": 136891,
+   "rate": 0.35051327218611433,
+   "lo": 0.34788948525707486,
+   "hi": 0.353016733763034
+  },
+  {
+   "dimension": "price_band",
+   "segment": "2. 50-100",
+   "n_viewed": 3528215,
+   "n_carted": 137226,
+   "n_bought": 53989,
+   "view_to_cart": 0.03889388826928064,
+   "cart_to_purchase": 0.39343127395683036,
+   "view_to_purchase": 0.015302072010917702,
+   "lost_after_cart": 83237,
+   "value_lost_after_cart": 6002465.93,
+   "users": 90560,
+   "rate": 0.39343127395683036,
+   "lo": 0.3900709704429754,
+   "hi": 0.3968407589923738
+  },
+  {
+   "dimension": "price_band",
+   "segment": "3. 100-200",
+   "n_viewed": 4716668,
+   "n_carted": 232968,
+   "n_bought": 116866,
+   "view_to_cart": 0.04939249487137954,
+   "cart_to_purchase": 0.5016397101747879,
+   "view_to_purchase": 0.024777236812088533,
+   "lost_after_cart": 116102,
+   "value_lost_after_cart": 17002609.95,
+   "users": 144271,
+   "rate": 0.5016397101747879,
+   "lo": 0.498726648957183,
+   "hi": 0.5045824429595763
+  },
+  {
+   "dimension": "price_band",
+   "segment": "4. 200-500",
+   "n_viewed": 5342292,
+   "n_carted": 225580,
+   "n_bought": 110073,
+   "view_to_cart": 0.04222532201534473,
+   "cart_to_purchase": 0.4879554925082011,
+   "view_to_purchase": 0.02060407780031492,
+   "lost_after_cart": 115507,
+   "value_lost_after_cart": 35530289.58,
+   "users": 141768,
+   "rate": 0.4879554925082011,
+   "lo": 0.48505516162731627,
+   "hi": 0.4909549405937657
+  },
+  {
+   "dimension": "price_band",
+   "segment": "5. 500 and over",
+   "n_viewed": 3599950,
+   "n_carted": 140876,
+   "n_bought": 72880,
+   "view_to_cart": 0.0391327657328574,
+   "cart_to_purchase": 0.5173343933672165,
+   "view_to_purchase": 0.02024472562118918,
+   "lost_after_cart": 67996,
+   "value_lost_after_cart": 63207765.82,
+   "users": 85160,
+   "rate": 0.5173343933672165,
+   "lo": 0.5133463945545825,
+   "hi": 0.5211283391732435
+  },
+  {
+   "dimension": "user_type",
+   "segment": "Bought before",
+   "n_viewed": 4609259,
+   "n_carted": 384044,
+   "n_bought": 239207,
+   "view_to_cart": 0.08332011718152528,
+   "cart_to_purchase": 0.6228635260543063,
+   "view_to_purchase": 0.05189706197894282,
+   "lost_after_cart": 144837,
+   "value_lost_after_cart": 34814621.46,
+   "users": 146253,
+   "rate": 0.6228635260543063,
+   "lo": 0.6200788073944092,
+   "hi": 0.6254125157720771
+  },
+  {
+   "dimension": "user_type",
+   "segment": "New",
+   "n_viewed": 4439306,
+   "n_carted": 186664,
+   "n_bought": 77985,
+   "view_to_cart": 0.04204801381116778,
+   "cart_to_purchase": 0.4177827540393434,
+   "view_to_purchase": 0.017566935011914024,
+   "lost_after_cart": 108679,
+   "value_lost_after_cart": 26967545.97,
+   "users": 138942,
+   "rate": 0.4177827540393434,
+   "lo": 0.41530281212762493,
+   "hi": 0.42048598039523555
+  },
+  {
+   "dimension": "user_type",
+   "segment": "Visited before",
+   "n_viewed": 12382096,
+   "n_carted": 396424,
+   "n_bought": 117403,
+   "view_to_cart": 0.03201590425401321,
+   "cart_to_purchase": 0.296155126833895,
+   "view_to_purchase": 0.009481674185049123,
+   "lost_after_cart": 279021,
+   "value_lost_after_cart": 64270267.4,
+   "users": 245523,
+   "rate": 0.296155126833895,
+   "lo": 0.29445772815380383,
+   "hi": 0.2979111251427904
+  }
+ ],
+ "gaps": [
+  {
+   "comparison": "Bought before minus visited, never bought",
+   "difference": 0.3266429700385882,
+   "lo": 0.32345151736163785,
+   "hi": 0.32975432480697703
+  },
+  {
+   "comparison": "New minus visited, never bought",
+   "difference": 0.12162144721357311,
+   "lo": 0.11850937798996906,
+   "hi": 0.1248796137970177
+  },
+  {
+   "comparison": "500 and over minus under 50",
+   "difference": 0.16677854258401925,
+   "lo": 0.1623005005324649,
+   "hi": 0.1712792112857891
+  },
+  {
+   "comparison": "Other brands minus no brand recorded",
+   "difference": 0.015018596857610029,
+   "lo": 0.01048361050291947,
+   "hi": 0.01951193194803224
+  }
+ ],
+ "price_within_category": [
+  {
+   "price_quartile": 1,
+   "main_category": "(none)",
+   "carted": 84188,
+   "cart_to_purchase": 0.35305506723048413
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "(none)",
+   "carted": 77539,
+   "cart_to_purchase": 0.3769973819626253
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "(none)",
+   "carted": 76937,
+   "cart_to_purchase": 0.37426725762636964
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "(none)",
+   "carted": 73061,
+   "cart_to_purchase": 0.3573041704876747
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "accessories",
+   "carted": 849,
+   "cart_to_purchase": 0.3462897526501767
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "accessories",
+   "carted": 684,
+   "cart_to_purchase": 0.3830409356725146
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "accessories",
+   "carted": 714,
+   "cart_to_purchase": 0.35294117647058826
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "accessories",
+   "carted": 714,
+   "cart_to_purchase": 0.32633053221288516
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "apparel",
+   "carted": 5821,
+   "cart_to_purchase": 0.34753478783714137
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "apparel",
+   "carted": 5270,
+   "cart_to_purchase": 0.36584440227703985
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "apparel",
+   "carted": 4334,
+   "cart_to_purchase": 0.3410244577757268
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "apparel",
+   "carted": 4321,
+   "cart_to_purchase": 0.3439018745660727
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "appliances",
+   "carted": 24818,
+   "cart_to_purchase": 0.41119348859698607
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "appliances",
+   "carted": 23277,
+   "cart_to_purchase": 0.4340335953945955
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "appliances",
+   "carted": 23212,
+   "cart_to_purchase": 0.4450284335688437
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "appliances",
+   "carted": 22725,
+   "cart_to_purchase": 0.4180858085808581
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "auto",
+   "carted": 3429,
+   "cart_to_purchase": 0.3899095946340041
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "auto",
+   "carted": 2624,
+   "cart_to_purchase": 0.4367378048780488
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "auto",
+   "carted": 2951,
+   "cart_to_purchase": 0.4412063707217892
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "auto",
+   "carted": 2698,
+   "cart_to_purchase": 0.393995552260934
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "computers",
+   "carted": 9961,
+   "cart_to_purchase": 0.4257604658166851
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "computers",
+   "carted": 9178,
+   "cart_to_purchase": 0.4235127478753541
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "computers",
+   "carted": 9485,
+   "cart_to_purchase": 0.4143384290985767
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "computers",
+   "carted": 9340,
+   "cart_to_purchase": 0.38126338329764453
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "construction",
+   "carted": 2831,
+   "cart_to_purchase": 0.3412221829742141
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "construction",
+   "carted": 3136,
+   "cart_to_purchase": 0.375
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "construction",
+   "carted": 1897,
+   "cart_to_purchase": 0.36742224565102793
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "construction",
+   "carted": 2486,
+   "cart_to_purchase": 0.33789219629927597
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "electronics",
+   "carted": 115323,
+   "cart_to_purchase": 0.5212229997485324
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "electronics",
+   "carted": 116582,
+   "cart_to_purchase": 0.5251325247465304
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "electronics",
+   "carted": 111344,
+   "cart_to_purchase": 0.5293055755137233
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "electronics",
+   "carted": 113032,
+   "cart_to_purchase": 0.5317697643145304
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "furniture",
+   "carted": 3079,
+   "cart_to_purchase": 0.35823319259499836
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "furniture",
+   "carted": 2788,
+   "cart_to_purchase": 0.37912482065997133
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "furniture",
+   "carted": 2822,
+   "cart_to_purchase": 0.3586109142452162
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "furniture",
+   "carted": 2683,
+   "cart_to_purchase": 0.3432724562057398
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "kids",
+   "carted": 2185,
+   "cart_to_purchase": 0.32402745995423343
+  },
+  {
+   "price_quartile": 2,
+   "main_category": "kids",
+   "carted": 2165,
+   "cart_to_purchase": 0.3842956120092379
+  },
+  {
+   "price_quartile": 3,
+   "main_category": "kids",
+   "carted": 2155,
+   "cart_to_purchase": 0.3763341067285383
+  },
+  {
+   "price_quartile": 4,
+   "main_category": "kids",
+   "carted": 1797,
+   "cart_to_purchase": 0.41235392320534225
+  },
+  {
+   "price_quartile": 1,
+   "main_category": "sport",
+   "carted": 523,
+   "cart_to_purchase": 0.3690248565965583
+  }
+ ],
+ "user_type_within_category": [
+  {
+   "main_category": "(none)",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 88674,
+   "bought": 46472.0
+  },
+  {
+   "main_category": "(none)",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 24377,
+   "bought": 13349.0
+  },
+  {
+   "main_category": "(none)",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 44146,
+   "bought": 13866.0
+  },
+  {
+   "main_category": "(none)",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 11665,
+   "bought": 3558.0
+  },
+  {
+   "main_category": "(none)",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 114346,
+   "bought": 29288.0
+  },
+  {
+   "main_category": "(none)",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 28517,
+   "bought": 7322.0
+  },
+  {
+   "main_category": "accessories",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 1123,
+   "bought": 546.0
+  },
+  {
+   "main_category": "accessories",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 168,
+   "bought": 86.0
+  },
+  {
+   "main_category": "accessories",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 288,
+   "bought": 82.0
+  },
+  {
+   "main_category": "accessories",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 49,
+   "bought": 17.0
+  },
+  {
+   "main_category": "accessories",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 1148,
+   "bought": 277.0
+  },
+  {
+   "main_category": "accessories",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 185,
+   "bought": 33.0
+  },
+  {
+   "main_category": "apparel",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 6511,
+   "bought": 3372.0
+  },
+  {
+   "main_category": "apparel",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 1256,
+   "bought": 674.0
+  },
+  {
+   "main_category": "apparel",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 2685,
+   "bought": 772.0
+  },
+  {
+   "main_category": "apparel",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 624,
+   "bought": 165.0
+  },
+  {
+   "main_category": "apparel",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 7065,
+   "bought": 1594.0
+  },
+  {
+   "main_category": "apparel",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 1605,
+   "bought": 338.0
+  },
+  {
+   "main_category": "appliances",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 32612,
+   "bought": 18914.0
+  },
+  {
+   "main_category": "appliances",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 1924,
+   "bought": 994.0
+  },
+  {
+   "main_category": "appliances",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 15978,
+   "bought": 6568.0
+  },
+  {
+   "main_category": "appliances",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 1009,
+   "bought": 306.0
+  },
+  {
+   "main_category": "appliances",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 39809,
+   "bought": 12586.0
+  },
+  {
+   "main_category": "appliances",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 2700,
+   "bought": 771.0
+  },
+  {
+   "main_category": "auto",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 3656,
+   "bought": 2133.0
+  },
+  {
+   "main_category": "auto",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 955,
+   "bought": 534.0
+  },
+  {
+   "main_category": "auto",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 1353,
+   "bought": 524.0
+  },
+  {
+   "main_category": "auto",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 376,
+   "bought": 126.0
+  },
+  {
+   "main_category": "auto",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 4303,
+   "bought": 1251.0
+  },
+  {
+   "main_category": "auto",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 1059,
+   "bought": 280.0
+  },
+  {
+   "main_category": "computers",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 14165,
+   "bought": 8504.0
+  },
+  {
+   "main_category": "computers",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 550,
+   "bought": 292.0
+  },
+  {
+   "main_category": "computers",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 6858,
+   "bought": 2370.0
+  },
+  {
+   "main_category": "computers",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 225,
+   "bought": 46.0
+  },
+  {
+   "main_category": "computers",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 15544,
+   "bought": 4245.0
+  },
+  {
+   "main_category": "computers",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 622,
+   "bought": 162.0
+  },
+  {
+   "main_category": "construction",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 2827,
+   "bought": 1453.0
+  },
+  {
+   "main_category": "construction",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 1029,
+   "bought": 517.0
+  },
+  {
+   "main_category": "construction",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 1235,
+   "bought": 375.0
+  },
+  {
+   "main_category": "construction",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 492,
+   "bought": 133.0
+  },
+  {
+   "main_category": "construction",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 3456,
+   "bought": 858.0
+  },
+  {
+   "main_category": "construction",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 1311,
+   "bought": 343.0
+  },
+  {
+   "main_category": "country_yard",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 18,
+   "bought": 10.0
+  },
+  {
+   "main_category": "country_yard",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 23,
+   "bought": 5.0
+  },
+  {
+   "main_category": "country_yard",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 1,
+   "bought": 0.0
+  },
+  {
+   "main_category": "country_yard",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 44,
+   "bought": 6.0
+  },
+  {
+   "main_category": "country_yard",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 1,
+   "bought": 0.0
+  },
+  {
+   "main_category": "electronics",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 194461,
+   "bought": 136152.0
+  },
+  {
+   "main_category": "electronics",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 1332,
+   "bought": 715.0
+  },
+  {
+   "main_category": "electronics",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 95491,
+   "bought": 47916.0
+  },
+  {
+   "main_category": "electronics",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 425,
+   "bought": 179.0
+  },
+  {
+   "main_category": "electronics",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 163037,
+   "bought": 54993.0
+  },
+  {
+   "main_category": "electronics",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 1535,
+   "bought": 417.0
+  },
+  {
+   "main_category": "furniture",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 2199,
+   "bought": 1100.0
+  },
+  {
+   "main_category": "furniture",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 2080,
+   "bought": 1152.0
+  },
+  {
+   "main_category": "furniture",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 899,
+   "bought": 236.0
+  },
+  {
+   "main_category": "furniture",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 909,
+   "bought": 262.0
+  },
+  {
+   "main_category": "furniture",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 2674,
+   "bought": 731.0
+  },
+  {
+   "main_category": "furniture",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 2611,
+   "bought": 612.0
+  },
+  {
+   "main_category": "kids",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 2673,
+   "bought": 1455.0
+  },
+  {
+   "main_category": "kids",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 556,
+   "bought": 298.0
+  },
+  {
+   "main_category": "kids",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 1237,
+   "bought": 279.0
+  },
+  {
+   "main_category": "kids",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 239,
+   "bought": 69.0
+  },
+  {
+   "main_category": "kids",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 2964,
+   "bought": 824.0
+  },
+  {
+   "main_category": "kids",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 633,
+   "bought": 167.0
+  },
+  {
+   "main_category": "medicine",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 151,
+   "bought": 88.0
+  },
+  {
+   "main_category": "medicine",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 1,
+   "bought": 0.0
+  },
+  {
+   "main_category": "medicine",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 67,
+   "bought": 20.0
+  },
+  {
+   "main_category": "medicine",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 1,
+   "bought": 0.0
+  },
+  {
+   "main_category": "medicine",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 174,
+   "bought": 58.0
+  },
+  {
+   "main_category": "medicine",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 3,
+   "bought": 0.0
+  },
+  {
+   "main_category": "sport",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 435,
+   "bought": 245.0
+  },
+  {
+   "main_category": "sport",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 208,
+   "bought": 115.0
+  },
+  {
+   "main_category": "sport",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 220,
+   "bought": 54.0
+  },
+  {
+   "main_category": "sport",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 106,
+   "bought": 41.0
+  },
+  {
+   "main_category": "sport",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 621,
+   "bought": 117.0
+  },
+  {
+   "main_category": "sport",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 277,
+   "bought": 81.0
+  },
+  {
+   "main_category": "stationery",
+   "user_type": "Bought before",
+   "no_brand": false,
+   "carted": 75,
+   "bought": 24.0
+  },
+  {
+   "main_category": "stationery",
+   "user_type": "Bought before",
+   "no_brand": true,
+   "carted": 28,
+   "bought": 13.0
+  },
+  {
+   "main_category": "stationery",
+   "user_type": "New",
+   "no_brand": false,
+   "carted": 53,
+   "bought": 12.0
+  },
+  {
+   "main_category": "stationery",
+   "user_type": "New",
+   "no_brand": true,
+   "carted": 10,
+   "bought": 4.0
+  },
+  {
+   "main_category": "stationery",
+   "user_type": "Visited before",
+   "no_brand": false,
+   "carted": 152,
+   "bought": 40.0
+  },
+  {
+   "main_category": "stationery",
+   "user_type": "Visited before",
+   "no_brand": true,
+   "carted": 28,
+   "bought": 9.0
+  }
+ ],
+ "time_to_purchase": [
+  {
+   "band": "5 minutes",
+   "max_seconds": 300,
+   "bought_by_then": 101558,
+   "share_of_carts": 0.3969016363330819,
+   "share_of_purchases": 0.8285917090244519
+  },
+  {
+   "band": "30 minutes",
+   "max_seconds": 1800,
+   "bought_by_then": 114352,
+   "share_of_carts": 0.4469022225522419,
+   "share_of_purchases": 0.9329754338443463
+  },
+  {
+   "band": "1 hour",
+   "max_seconds": 3600,
+   "bought_by_then": 115503,
+   "share_of_carts": 0.451400477573209,
+   "share_of_purchases": 0.9423662160287842
+  },
+  {
+   "band": "24 hours",
+   "max_seconds": 86400,
+   "bought_by_then": 119350,
+   "share_of_carts": 0.4664350449630096,
+   "share_of_purchases": 0.9737531309406284
+  },
+  {
+   "band": "3 days",
+   "max_seconds": 259200,
+   "bought_by_then": 121172,
+   "share_of_carts": 0.4735556536929853,
+   "share_of_purchases": 0.9886184698980965
+  },
+  {
+   "band": "7 days",
+   "max_seconds": 604800,
+   "bought_by_then": 122567,
+   "share_of_carts": 0.4790074918808646,
+   "share_of_purchases": 1.0
+  }
+ ],
+ "median_time": [
+  {
+   "median_minutes": 1.65,
+   "p90_minutes": 10.116666666666667
+  }
+ ],
+ "abandoned_value": [
+  {
+   "outcome": "bought",
+   "carts": 122567,
+   "users": 88290,
+   "value": 34125298.01,
+   "average_price": 278.4215817471261,
+   "share_of_carts": 0.4790074918808646,
+   "share_of_value": 0.5268073111210646
+  },
+  {
+   "outcome": "abandoned",
+   "carts": 112077,
+   "users": 90944,
+   "value": 25458363.48,
+   "average_price": 227.15065071334885,
+   "share_of_carts": 0.43801123195910535,
+   "share_of_value": 0.3930120113972745
+  },
+  {
+   "outcome": "bought a substitute",
+   "carts": 21233,
+   "users": 15306,
+   "value": 5193909.53,
+   "average_price": 244.61496397117693,
+   "share_of_carts": 0.08298127616003001,
+   "share_of_value": 0.08018067748166084
+  }
+ ],
+ "abandoned_by_price": [
+  {
+   "price_band": "1. Under 50",
+   "carts": 63870,
+   "bought_rate": 0.3756380147173947,
+   "substitute_rate": 0.09068420228589322,
+   "abandoned_rate": 0.5336777829967121,
+   "abandoned_value": 944438.22
+  },
+  {
+   "price_band": "2. 50-100",
+   "carts": 38293,
+   "bought_rate": 0.4276760765675189,
+   "substitute_rate": 0.08594260047528268,
+   "abandoned_rate": 0.48638132295719844,
+   "abandoned_value": 1354912.03
+  },
+  {
+   "price_band": "3. 100-200",
+   "carts": 60470,
+   "bought_rate": 0.5409789978501737,
+   "substitute_rate": 0.07982470646601621,
+   "abandoned_rate": 0.37919629568381014,
+   "abandoned_value": 3337902.66
+  },
+  {
+   "price_band": "4. 200-500",
+   "carts": 57712,
+   "bought_rate": 0.5250034654837815,
+   "substitute_rate": 0.07656986415303577,
+   "abandoned_rate": 0.3984266703631827,
+   "abandoned_value": 7037191.44
+  },
+  {
+   "price_band": "5. 500 and over",
+   "carts": 35532,
+   "bought_rate": 0.5399639761341889,
+   "substitute_rate": 0.08172914555893279,
+   "abandoned_rate": 0.3783068783068783,
+   "abandoned_value": 12783919.13
+  }
+ ],
+ "return_opportunity": [
+  {
+   "user_group": "All",
+   "stalled_users": 99343,
+   "returned_users": 58815,
+   "return_rate": 0.5920397008344825,
+   "recovered_users": 10438,
+   "recovery_rate_among_returners": 0.1774717334013432,
+   "stalled_value": 28151420.63,
+   "value_of_returners": 17327345.02,
+   "value_returned_not_recovered": 13943277.11,
+   "average_recovered_price": 223.20801940101714,
+   "median_hours_to_return": 22.766666666666666
+  },
+  {
+   "user_group": "Bought before",
+   "stalled_users": 23172,
+   "returned_users": 16700,
+   "return_rate": 0.7206973934058346,
+   "recovered_users": 3864,
+   "recovery_rate_among_returners": 0.23137724550898203,
+   "stalled_value": 6774802.35,
+   "value_of_returners": 5016312.06,
+   "value_returned_not_recovered": 3618034.08,
+   "average_recovered_price": 251.61318135506878,
+   "median_hours_to_return": 22.7
+  },
+  {
+   "user_group": "Never bought in the data",
+   "stalled_users": 76171,
+   "returned_users": 42115,
+   "return_rate": 0.5529007102440562,
+   "recovered_users": 6574,
+   "recovery_rate_among_returners": 0.15609640270687403,
+   "stalled_value": 21376618.28,
+   "value_of_returners": 12311032.96,
+   "value_returned_not_recovered": 10325243.03,
+   "average_recovered_price": 206.54354453078304,
+   "median_hours_to_return": 22.816666666666666
+  }
+ ],
+ "cohorts": [
+  {
+   "cohort_week": "2019-09-30",
+   "first_time_buyers": 78670,
+   "has_full_30_days": true,
+   "repeat_buyers": 32868.0,
+   "repeat_rate_30d": 0.417795856107792
+  },
+  {
+   "cohort_week": "2019-10-07",
+   "first_time_buyers": 85241,
+   "has_full_30_days": true,
+   "repeat_buyers": 30080.0,
+   "repeat_rate_30d": 0.35288182916671557
+  },
+  {
+   "cohort_week": "2019-10-14",
+   "first_time_buyers": 81001,
+   "has_full_30_days": true,
+   "repeat_buyers": 27235.0,
+   "repeat_rate_30d": 0.33623041690843325
+  },
+  {
+   "cohort_week": "2019-10-21",
+   "first_time_buyers": 69834,
+   "has_full_30_days": true,
+   "repeat_buyers": 22308.0,
+   "repeat_rate_30d": 0.31944325113841393
+  },
+  {
+   "cohort_week": "2019-10-28",
+   "first_time_buyers": 58848,
+   "has_full_30_days": false,
+   "repeat_buyers": null,
+   "repeat_rate_30d": null
+  },
+  {
+   "cohort_week": "2019-11-04",
+   "first_time_buyers": 68251,
+   "has_full_30_days": false,
+   "repeat_buyers": null,
+   "repeat_rate_30d": null
+  },
+  {
+   "cohort_week": "2019-11-11",
+   "first_time_buyers": 146132,
+   "has_full_30_days": false,
+   "repeat_buyers": null,
+   "repeat_rate_30d": null
+  },
+  {
+   "cohort_week": "2019-11-18",
+   "first_time_buyers": 57783,
+   "has_full_30_days": false,
+   "repeat_buyers": null,
+   "repeat_rate_30d": null
+  },
+  {
+   "cohort_week": "2019-11-25",
+   "first_time_buyers": 51670,
+   "has_full_30_days": false,
+   "repeat_buyers": null,
+   "repeat_rate_30d": null
+  }
+ ],
+ "decomposition": {
+  "totals": {
+   "before": 0.024858770966041523,
+   "after": 0.02064348919430241,
+   "change": -0.004215281771739115,
+   "mix": -0.0002743073300075822,
+   "rate": -0.0039409744417315306
+  },
+  "parts": [
+   {
+    "seg": "(none) | 1. Under 50",
+    "share_before": 0.11249023542935531,
+    "share_after": 0.1202402203743277,
+    "rate_before": 0.02155272796561726,
+    "rate_after": 0.02139525687269496,
+    "mix_effect": -9.897797645530154e-06,
+    "rate_effect": -1.8324159615855627e-05,
+    "main_category": "(none)",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "(none) | 2. 50-100",
+    "share_before": 0.07178265696781863,
+    "share_after": 0.07132672335211587,
+    "rate_before": 0.019808754157299754,
+    "rate_after": 0.017662359557910515,
+    "mix_effect": 1.8308348184840736e-06,
+    "rate_effect": -0.00015358460052032405,
+    "main_category": "(none)",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "(none) | 3. 100-200",
+    "share_before": 0.06255095186160493,
+    "share_after": 0.06462232436281568,
+    "rate_before": 0.015029083803929645,
+    "rate_after": 0.01257105273008251,
+    "mix_effect": -1.8540983296429386e-05,
+    "rate_effect": -0.00015629793236128552,
+    "main_category": "(none)",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "(none) | 4. 200-500",
+    "share_before": 0.06442083466366287,
+    "share_after": 0.06547215342080472,
+    "rate_before": 0.013981172469189328,
+    "rate_after": 0.011254125360284544,
+    "mix_effect": -1.065351882436545e-05,
+    "rate_effect": -0.00017711214881137546,
+    "main_category": "(none)",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "(none) | 5. 500 and over",
+    "share_before": 0.02729269664964807,
+    "share_after": 0.023696798905799732,
+    "rate_before": 0.008197295685710395,
+    "rate_after": 0.006738548404972031,
+    "mix_effect": 5.49568532912127e-05,
+    "rate_effect": -3.7190393993865183e-05,
+    "main_category": "(none)",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "accessories | 1. Under 50",
+    "share_before": 0.003990266895377497,
+    "share_after": 0.004067520375181232,
+    "rate_before": 0.010083197684933985,
+    "rate_after": 0.009166673746272587,
+    "mix_effect": -1.0140441912431089e-06,
+    "rate_effect": -3.692577463054079e-06,
+    "main_category": "accessories",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "accessories | 2. 50-100",
+    "share_before": 0.0018359630075050794,
+    "share_after": 0.0019202618937279312,
+    "rate_before": 0.00518878122604611,
+    "rate_after": 0.004462839661687961,
+    "mix_effect": -1.5110844805291216e-06,
+    "rate_effect": -1.363399890441062e-06,
+    "main_category": "accessories",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "accessories | 3. 100-200",
+    "share_before": 0.0007210482284629512,
+    "share_after": 0.0007394235019253243,
+    "rate_before": 0.00565508958062256,
+    "rate_after": 0.003505000467333396,
+    "mix_effect": -3.3389865701560647e-07,
+    "rate_effect": -1.5700721838872092e-06,
+    "main_category": "accessories",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "accessories | 4. 200-500",
+    "share_before": 0.0002798743899488865,
+    "share_after": 0.00027143525598763543,
+    "rate_before": 0.0020629190304280558,
+    "rate_after": 0.001273074474856779,
+    "mix_effect": 1.7792338647393867e-07,
+    "rate_effect": -2.1772446113844508e-07,
+    "main_category": "accessories",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "accessories | 5. 500 and over",
+    "share_before": 1.6743387949495014e-05,
+    "share_after": 3.0409042045718544e-05,
+    "rate_before": 0.0,
+    "rate_after": 0.0,
+    "mix_effect": -3.109090739738164e-07,
+    "rate_effect": 0.0,
+    "main_category": "accessories",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "apparel | 1. Under 50",
+    "share_before": 0.010532096208661874,
+    "share_after": 0.010859310804633274,
+    "rate_before": 0.005331140576283962,
+    "rate_after": 0.004362699081955737,
+    "mix_effect": -5.858518923485017e-06,
+    "rate_effect": -1.0358163086869418e-05,
+    "main_category": "apparel",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "apparel | 2. 50-100",
+    "share_before": 0.022033937692657216,
+    "share_after": 0.030940578278385866,
+    "rate_before": 0.006747306809211711,
+    "rate_after": 0.006567029491323257,
+    "mix_effect": -0.00014334313451005906,
+    "rate_effect": -4.775051827849376e-06,
+    "main_category": "apparel",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "apparel | 3. 100-200",
+    "share_before": 0.012663377938103737,
+    "share_after": 0.012439371540474729,
+    "rate_before": 0.005408439787651774,
+    "rate_after": 0.005008611589532752,
+    "mix_effect": 3.929655614788592e-06,
+    "rate_effect": -5.01839354592662e-06,
+    "main_category": "apparel",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "apparel | 4. 200-500",
+    "share_before": 0.0008950495575415395,
+    "share_after": 0.0009888122024298137,
+    "rate_before": 0.0031446540880503146,
+    "rate_after": 0.0027258430892888345,
+    "mix_effect": -1.8579894594358652e-06,
+    "rate_effect": -3.944910126110811e-07,
+    "main_category": "apparel",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "apparel | 5. 500 and over",
+    "share_before": 2.5512015690286583e-05,
+    "share_after": 0.0001077793206143138,
+    "rate_before": 0.0,
+    "rate_after": 0.0,
+    "mix_effect": -1.8716741556717149e-06,
+    "rate_effect": 0.0,
+    "main_category": "apparel",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "appliances | 1. Under 50",
+    "share_before": 0.020264948236950117,
+    "share_after": 0.018734596135612024,
+    "rate_before": 0.02811476679647644,
+    "rate_after": 0.02517725525494507,
+    "mix_effect": -5.960539239466985e-06,
+    "rate_effect": -5.728080585443302e-05,
+    "main_category": "appliances",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "appliances | 2. 50-100",
+    "share_before": 0.019523223367765054,
+    "share_after": 0.017606489787175064,
+    "rate_before": 0.02756008842295152,
+    "rate_after": 0.022299856725088812,
+    "mix_effect": -4.1762605747752804e-06,
+    "rate_effect": -9.765544703508301e-05,
+    "main_category": "appliances",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "appliances | 3. 100-200",
+    "share_before": 0.021847631416831263,
+    "share_after": 0.02168835079013922,
+    "rate_before": 0.025557807320493318,
+    "rate_after": 0.01997342400188645,
+    "mix_effect": -2.3072724225320127e-09,
+    "rate_effect": -0.0001215608063978857,
+    "main_category": "appliances",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "appliances | 4. 200-500",
+    "share_before": 0.03600409375835365,
+    "share_after": 0.03451612873128881,
+    "rate_before": 0.022137566010297056,
+    "rate_after": 0.015010201691138043,
+    "mix_effect": 6.215596298866659e-06,
+    "rate_effect": -0.0002513116587759163,
+    "main_category": "appliances",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "appliances | 5. 500 and over",
+    "share_before": 0.009358110468254825,
+    "share_after": 0.010016081890997338,
+    "rate_before": 0.010646420088225314,
+    "rate_after": 0.007255401876123414,
+    "mix_effect": -9.080149794067884e-06,
+    "rate_effect": -3.284911956749478e-05,
+    "main_category": "appliances",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "auto | 1. Under 50",
+    "share_before": 0.0030181039325599427,
+    "share_after": 0.002138792327701936,
+    "rate_before": 0.015148435538444983,
+    "rate_after": 0.012165961159401557,
+    "mix_effect": 7.996399705073443e-06,
+    "rate_effect": -7.690155485807956e-06,
+    "main_category": "auto",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "auto | 2. 50-100",
+    "share_before": 0.007244582503621479,
+    "share_after": 0.005061481381321059,
+    "rate_before": 0.01611834732149528,
+    "rate_after": 0.014009407877219692,
+    "mix_effect": 1.6782049518272776e-05,
+    "rate_effect": -1.2976371765365297e-05,
+    "main_category": "auto",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "auto | 3. 100-200",
+    "share_before": 0.00894298991874838,
+    "share_after": 0.00687085393877091,
+    "rate_before": 0.018335001129797603,
+    "rate_after": 0.015399780721606969,
+    "mix_effect": 1.2191907598778846e-05,
+    "rate_effect": -2.3208558611265363e-05,
+    "main_category": "auto",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "auto | 4. 200-500",
+    "share_before": 0.0034111766156070316,
+    "share_after": 0.0030143654042410453,
+    "rate_before": 0.009837938475860026,
+    "rate_after": 0.007359684519442407,
+    "mix_effect": 5.6157986803674174e-06,
+    "rate_effect": -7.96206246640808e-06,
+    "main_category": "auto",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "auto | 5. 500 and over",
+    "share_before": 0.0005791624495461099,
+    "share_after": 0.0005686836419845342,
+    "rate_before": 0.0029906542056074765,
+    "rate_after": 0.0023698122379534545,
+    "mix_effect": 2.1031906576731951e-07,
+    "rate_effect": -3.5631551301493185e-07,
+    "main_category": "auto",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "computers | 1. Under 50",
+    "share_before": 0.005722991038823298,
+    "share_after": 0.006158245683013174,
+    "rate_before": 0.02068121918309184,
+    "rate_after": 0.01740062397593877,
+    "mix_effect": -1.6148854808235695e-06,
+    "rate_effect": -1.948876412235389e-05,
+    "main_category": "computers",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "computers | 2. 50-100",
+    "share_before": 0.004166180723510661,
+    "share_after": 0.0046523069871581575,
+    "rate_before": 0.016681824087306743,
+    "rate_after": 0.012656723512983541,
+    "mix_effect": -3.928802596745493e-06,
+    "rate_effect": -1.7747649974437582e-05,
+    "main_category": "computers",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "computers | 3. 100-200",
+    "share_before": 0.00640842348300575,
+    "share_after": 0.0069832291714216795,
+    "rate_before": 0.01761330683078725,
+    "rate_after": 0.01206417069960314,
+    "mix_effect": -4.548087536821445e-06,
+    "rate_effect": -3.715605180047542e-05,
+    "main_category": "computers",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "computers | 4. 200-500",
+    "share_before": 0.015890413371154145,
+    "share_after": 0.01708176103323843,
+    "rate_before": 0.023187740994908734,
+    "rate_after": 0.01680473372781065,
+    "mix_effect": -3.2820349998500256e-06,
+    "rate_effect": -0.00010523081441763161,
+    "main_category": "computers",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "computers | 5. 500 and over",
+    "share_before": 0.020612193112463026,
+    "share_after": 0.025034209308408193,
+    "rate_before": 0.012953113894267298,
+    "rate_after": 0.007543560091047251,
+    "mix_effect": -5.5287553527541254e-05,
+    "rate_effect": -0.00012346333490956832,
+    "main_category": "computers",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "construction | 1. Under 50",
+    "share_before": 0.0036120611861131494,
+    "share_after": 0.0031810622438189387,
+    "rate_before": 0.016124037203168864,
+    "rate_after": 0.01443686451725037,
+    "mix_effect": 3.2198548420231123e-06,
+    "rate_effect": -5.730586151527188e-06,
+    "main_category": "construction",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "construction | 2. 50-100",
+    "share_before": 0.005097387338650033,
+    "share_after": 0.004074224186723129,
+    "rate_before": 0.022249594721826974,
+    "rate_after": 0.015181971620739082,
+    "mix_effect": 4.128818262417295e-06,
+    "rate_effect": -3.241074674546566e-05,
+    "main_category": "construction",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "construction | 3. 100-200",
+    "share_before": 0.003657888993647328,
+    "share_after": 0.003983999176744298,
+    "rate_before": 0.017431364618374454,
+    "rate_after": 0.011084897477708773,
+    "mix_effect": -2.7696534694104226e-06,
+    "rate_effect": -2.4249496083016115e-05,
+    "main_category": "construction",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "construction | 4. 200-500",
+    "share_before": 0.002633908131917112,
+    "share_after": 0.0027567178843627754,
+    "rate_before": 0.009672292854011399,
+    "rate_after": 0.006668672282390694,
+    "mix_effect": -1.7906457114426249e-06,
+    "rate_effect": -8.09569759820602e-06,
+    "main_category": "construction",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "construction | 5. 500 and over",
+    "share_before": 0.0010816805973578934,
+    "share_after": 0.001186194529890205,
+    "rate_before": 0.005537763544168669,
+    "rate_after": 0.004107553820607685,
+    "mix_effect": -1.8737750500754544e-06,
+    "rate_effect": -1.6217685294061667e-06,
+    "main_category": "construction",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "country_yard | 1. Under 50",
+    "share_before": 1.7609425257227514e-05,
+    "share_after": 1.644852728836594e-05,
+    "rate_before": 0.0,
+    "rate_after": 0.0063025210084033615,
+    "mix_effect": 2.275344878069566e-08,
+    "rate_effect": 1.0732548071090375e-07,
+    "main_category": "country_yard",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "country_yard | 2. 50-100",
+    "share_before": 4.286884673275879e-05,
+    "share_after": 2.9752483183367804e-05,
+    "rate_before": 0.012626262626262626,
+    "rate_after": 0.011614401858304297,
+    "mix_effect": 1.3943740926182528e-07,
+    "rate_effect": -3.6741337329543505e-08,
+    "main_category": "country_yard",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "country_yard | 3. 100-200",
+    "share_before": 6.859737174997849e-05,
+    "share_after": 4.595912036455189e-05,
+    "rate_before": 0.011572856391372961,
+    "rate_after": 0.006015037593984963,
+    "mix_effect": 3.159662193670913e-07,
+    "rate_effect": -3.1834211261848346e-07,
+    "main_category": "country_yard",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "country_yard | 4. 200-500",
+    "share_before": 0.00016277892896588794,
+    "share_after": 0.00013794647255285048,
+    "rate_before": 0.007093770782531589,
+    "rate_after": 0.001503006012024048,
+    "mix_effect": 4.5822690354150846e-07,
+    "rate_effect": -8.40642490203849e-07,
+    "main_category": "country_yard",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "country_yard | 5. 500 and over",
+    "share_before": 3.612097271000972e-05,
+    "share_after": 2.318689455986039e-05,
+    "rate_before": 0.000999000999000999,
+    "rate_after": 0.0014903129657228018,
+    "mix_effect": 2.781664037811596e-07,
+    "rate_effect": 1.456933245521776e-08,
+    "main_category": "country_yard",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "electronics | 1. Under 50",
+    "share_before": 0.024130505760014135,
+    "share_after": 0.021160857577834796,
+    "rate_before": 0.023610955339718714,
+    "rate_after": 0.021991642294106984,
+    "mix_effect": -1.489834978647877e-07,
+    "rate_effect": -3.667044775325981e-05,
+    "main_category": "electronics",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "electronics | 2. 50-100",
+    "share_before": 0.02360781615990975,
+    "share_after": 0.02211950262832607,
+    "rate_before": 0.026773458875319078,
+    "rate_after": 0.021794657489091734,
+    "mix_effect": -2.281477637201254e-06,
+    "rate_effect": -0.00011383361908566407,
+    "main_category": "electronics",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "electronics | 3. 100-200",
+    "share_before": 0.09158979623296866,
+    "share_after": 0.08868714178882779,
+    "rate_before": 0.04880118636375098,
+    "rate_after": 0.04221085869605875,
+    "mix_effect": -6.604958969516466e-05,
+    "rate_effect": -0.000594042046245941,
+    "main_category": "electronics",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "electronics | 4. 200-500",
+    "share_before": 0.11265063275572494,
+    "share_after": 0.11301043607222852,
+    "rate_before": 0.03915532687151065,
+    "rate_after": 0.031496626387987704,
+    "mix_effect": 4.524471493061469e-06,
+    "rate_effect": -0.0008641352684724762,
+    "main_category": "electronics",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "electronics | 5. 500 and over",
+    "share_before": 0.10722133661888643,
+    "share_after": 0.1025129583122097,
+    "rate_before": 0.036154102964160564,
+    "rate_after": 0.029970356617243052,
+    "mix_effect": -4.854855819503936e-05,
+    "rate_effect": -0.000648471840051743,
+    "main_category": "electronics",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "furniture | 1. Under 50",
+    "share_before": 0.0031488394811397284,
+    "share_after": 0.0025877749223610505,
+    "rate_before": 0.013751690311934175,
+    "rate_after": 0.011724331325864302,
+    "mix_effect": 5.618006340324265e-06,
+    "rate_effect": -5.815088380277585e-06,
+    "main_category": "furniture",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "furniture | 2. 50-100",
+    "share_before": 0.004187975995755262,
+    "share_after": 0.00401209298490699,
+    "rate_before": 0.011046105859950542,
+    "rate_after": 0.009077989750656733,
+    "mix_effect": 2.231793995405281e-06,
+    "rate_effect": -8.069343929080921e-06,
+    "main_category": "furniture",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "furniture | 3. 100-200",
+    "share_before": 0.009925942263024769,
+    "share_after": 0.00933999904142406,
+    "rate_before": 0.009750174499767334,
+    "rate_after": 0.007910081098679926,
+    "mix_effect": 8.15691692440968e-06,
+    "rate_effect": -1.7725565730026804e-05,
+    "main_category": "furniture",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "furniture | 4. 200-500",
+    "share_before": 0.009846050321386446,
+    "share_after": 0.010538288076673358,
+    "rate_before": 0.007645002162296873,
+    "rate_after": 0.005367829095142065,
+    "mix_effect": -1.1245204667150354e-05,
+    "rate_effect": -2.3209333195915677e-05,
+    "main_category": "furniture",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "furniture | 5. 500 and over",
+    "share_before": 0.004802537720254938,
+    "share_after": 0.004965070895744292,
+    "rate_before": 0.004643474340671726,
+    "rate_after": 0.0027143085820869554,
+    "mix_effect": -3.0998715064030614e-06,
+    "rate_effect": -9.421668042621648e-06,
+    "main_category": "furniture",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "kids | 1. Under 50",
+    "share_before": 0.004635609029189499,
+    "share_after": 0.0057313441995668025,
+    "rate_before": 0.01557634823763856,
+    "rate_after": 0.010937066647373053,
+    "mix_effect": -1.0403372806517262e-05,
+    "rate_effect": -2.404760763065633e-05,
+    "main_category": "kids",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "kids | 2. 50-100",
+    "share_before": 0.0027494158578359345,
+    "share_after": 0.003050303363022349,
+    "rate_before": 0.015093250036092555,
+    "rate_after": 0.01235952510422331,
+    "mix_effect": -2.7154322587879035e-06,
+    "rate_effect": -7.92741851595078e-06,
+    "main_category": "kids",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "kids | 3. 100-200",
+    "share_before": 0.0026491720394658975,
+    "share_after": 0.002501040041071558,
+    "rate_before": 0.015364707484846422,
+    "rate_after": 0.011564447269160092,
+    "mix_effect": 1.3756356101147372e-06,
+    "rate_effect": -9.786073036006805e-06,
+    "main_category": "kids",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "kids | 4. 200-500",
+    "share_before": 0.0023016745697382315,
+    "share_after": 0.0016645840504367136,
+    "rate_before": 0.011287920357450812,
+    "rate_after": 0.0076394511220443835,
+    "mix_effect": 8.465304815030976e-06,
+    "rate_effect": -7.235386277686918e-06,
+    "main_category": "kids",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "kids | 5. 500 and over",
+    "share_before": 0.0008609132536617501,
+    "share_after": 0.0006900088086010317,
+    "rate_before": 0.007712297761757063,
+    "rate_after": 0.006059695512820513,
+    "mix_effect": 2.7114218268701936e-06,
+    "rate_effect": -1.2815286440103925e-06,
+    "main_category": "kids",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "medicine | 1. Under 50",
+    "share_before": 0.0001981782039194539,
+    "share_after": 0.00018452759605015571,
+    "rate_before": 0.043882010196649675,
+    "rate_after": 0.031086142322097377,
+    "mix_effect": -2.0111367105175563e-07,
+    "rate_effect": -2.448526425617983e-06,
+    "main_category": "medicine",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "medicine | 2. 50-100",
+    "share_before": 7.4082274698951e-05,
+    "share_after": 7.128847015945154e-05,
+    "rate_before": 0.0282513395031661,
+    "rate_after": 0.022782355792535142,
+    "mix_effect": -7.72687429555403e-09,
+    "rate_effect": -3.9751511781644627e-07,
+    "main_category": "medicine",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "medicine | 3. 100-200",
+    "share_before": 5.6653273880834425e-06,
+    "share_after": 5.148803710013708e-06,
+    "rate_before": 0.0,
+    "rate_after": 0.013422818791946308,
+    "mix_effect": 8.284895523013565e-09,
+    "rate_effect": 7.25780610610547e-08,
+    "main_category": "medicine",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "medicine | 4. 200-500",
+    "share_before": 7.5056566670150065e-06,
+    "share_after": 5.52891673558519e-06,
+    "rate_before": 0.0,
+    "rate_after": 0.0,
+    "mix_effect": 4.497306731462998e-08,
+    "rate_effect": 0.0,
+    "main_category": "medicine",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "sport | 1. Under 50",
+    "share_before": 0.0001498244542377226,
+    "share_after": 0.00016489994163882828,
+    "rate_before": 0.006021194605009634,
+    "rate_after": 0.007124895222129086,
+    "mix_effect": -2.438925191031321e-07,
+    "rate_effect": 1.7368075497574795e-07,
+    "main_category": "sport",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "sport | 2. 50-100",
+    "share_before": 0.0005817244765814851,
+    "share_after": 0.0002840826530202865,
+    "rate_before": 0.012344147385397929,
+    "rate_after": 0.010339374771925557,
+    "mix_effect": 3.3959053952921156e-06,
+    "rate_effect": -8.678732109873783e-07,
+    "main_category": "sport",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "sport | 3. 100-200",
+    "share_before": 0.0011702689969613639,
+    "share_after": 0.0010631761325234346,
+    "rate_before": 0.012272208689217107,
+    "rate_after": 0.010888289400981572,
+    "mix_effect": 1.196321648341268e-06,
+    "rate_effect": -1.5454538969548625e-06,
+    "main_category": "sport",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "sport | 4. 200-500",
+    "share_before": 0.0015191376924262728,
+    "share_after": 0.0014078004237983788,
+    "rate_before": 0.010831611202166322,
+    "rate_after": 0.006897398134511536,
+    "mix_effect": 1.5460989438121943e-06,
+    "rate_effect": -5.757599092533953e-06,
+    "main_category": "sport",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "sport | 5. 500 and over",
+    "share_before": 0.0008836467329897282,
+    "share_after": 0.0007503085567485076,
+    "rate_before": 0.003430251551780464,
+    "rate_after": 0.004329203702850826,
+    "mix_effect": 2.5162783861779596e-06,
+    "rate_effect": 7.344238112314923e-07,
+    "main_category": "sport",
+    "price_band": "5. 500 and over"
+   },
+   {
+    "seg": "stationery | 1. Under 50",
+    "share_before": 0.0001397567705353323,
+    "share_after": 0.00016192814889345124,
+    "rate_before": 0.031758326878388844,
+    "rate_after": 0.029449423815621,
+    "mix_effect": 1.7410618646088095e-07,
+    "rate_effect": -3.482806172299943e-07,
+    "main_category": "stationery",
+    "price_band": "1. Under 50"
+   },
+   {
+    "seg": "stationery | 2. 50-100",
+    "share_before": 1.912499054575939e-05,
+    "share_after": 3.3864615005459285e-05,
+    "rate_before": 0.009433962264150943,
+    "rate_after": 0.013265306122448979,
+    "mix_effect": -1.6805376765130638e-07,
+    "rate_effect": 1.015106998911486e-07,
+    "main_category": "stationery",
+    "price_band": "2. 50-100"
+   },
+   {
+    "seg": "stationery | 3. 100-200",
+    "share_before": 3.1033003527081276e-06,
+    "share_after": 5.356138087598153e-06,
+    "rate_before": 0.0,
+    "rate_after": 0.0,
+    "mix_effect": -5.125460435600293e-08,
+    "rate_effect": 0.0,
+    "main_category": "stationery",
+    "price_band": "3. 100-200"
+   },
+   {
+    "seg": "stationery | 4. 200-500",
+    "share_before": 2.8867910257750025e-06,
+    "share_after": 5.494361005987782e-06,
+    "rate_before": 0.0,
+    "rate_after": 0.0,
+    "mix_effect": -5.932516381297239e-08,
+    "rate_effect": 0.0,
+    "main_category": "stationery",
+    "price_band": "4. 200-500"
+   },
+   {
+    "seg": "stationery | 5. 500 and over",
+    "share_before": 5.051884295106255e-07,
+    "share_after": 1.0021161583248156e-06,
+    "rate_before": 0.0,
+    "rate_after": 0.0,
+    "mix_effect": -1.130566739869606e-08,
+    "rate_effect": 0.0,
+    "main_category": "stationery",
+    "price_band": "5. 500 and over"
+   }
+  ]
+ },
+ "brand_gap": {
+  "raw": 0.0845715516048029,
+  "adjusted": 0.0660082082378523
+ },
+ "sensitivity": [
+  {
+   "scenario": "1. Main analysis",
+   "carted": 967132,
+   "cart_to_purchase": 0.44936471960394236,
+   "under_100": 0.3665299639931685,
+   "from_100": 0.5001785046978433
+  },
+  {
+   "scenario": "2. Drop Black Friday (29 Nov)",
+   "carted": 904300,
+   "cart_to_purchase": 0.44888421983854915,
+   "under_100": 0.3657018407849548,
+   "from_100": 0.50048648154685
+  },
+  {
+   "scenario": "3. Drop sessions over 24 hours",
+   "carted": 966872,
+   "cart_to_purchase": 0.4494028165051837,
+   "under_100": 0.36657998672600073,
+   "from_100": 0.5002152741157073
+  },
+  {
+   "scenario": "4. Count carts with no logged view",
+   "carted": 970009,
+   "cart_to_purchase": 0.4492896457661733,
+   "under_100": 0.36651347739643425,
+   "from_100": 0.499927721293307
+  },
+  {
+   "scenario": "5. Keep the 14-17 Nov outage and sale",
+   "carted": 1934970,
+   "cart_to_purchase": 0.33799748833315246,
+   "under_100": 0.30043728647202794,
+   "from_100": 0.35646517465287975
+  },
+  {
+   "scenario": "6. October (partial cart logging)",
+   "carted": 625298,
+   "cart_to_purchase": 0.4845097857341619,
+   "under_100": 0.39947574733889984,
+   "from_100": 0.5058645100102844
+  }
+ ],
+ "validation": [
+  {
+   "rule": "pair has one row per user, session and product",
+   "problems": 0
+  },
+  {
+   "rule": "strict purchase without strict cart",
+   "problems": 0
+  },
+  {
+   "rule": "strict cart without view",
+   "problems": 0
+  },
+  {
+   "rule": "purchase dated before its cart",
+   "problems": 0
+  },
+  {
+   "rule": "pairs lost between pair_actions and pair",
+   "problems": 0
+  },
+  {
+   "rule": "purchased units differ from purchase events",
+   "problems": 0
+  },
+  {
+   "rule": "segment rows differ from clean-window rows",
+   "problems": 0
+  }
+ ],
+ "scenarios": [
+  {
+   "recovery": 0.01,
+   "extra_buyers_per_week": 564.3983333333333,
+   "value_per_week": 125978.2341365684,
+   "implied_relative_lift": 0.046347001341253115
+  },
+  {
+   "recovery": 0.05,
+   "extra_buyers_per_week": 2821.991666666667,
+   "value_per_week": 629891.170682842,
+   "implied_relative_lift": 0.23173500670626557
+  },
+  {
+   "recovery": 0.1,
+   "extra_buyers_per_week": 5643.983333333334,
+   "value_per_week": 1259782.341365684,
+   "implied_relative_lift": 0.46347001341253113
+  },
+  {
+   "recovery": 0.15,
+   "extra_buyers_per_week": 8465.975,
+   "value_per_week": 1889673.5120485262,
+   "implied_relative_lift": 0.6952050201187967
+  }
+ ],
+ "experiment": {
+  "baseline": 0.1774717334013432,
+  "eligible_per_week": 68617.5,
+  "sizes": [
+   {
+    "relative_lift": 0.03,
+    "n_per_arm": 81782,
+    "weeks_of_traffic": 2.383706780340292
+   },
+   {
+    "relative_lift": 0.05,
+    "n_per_arm": 29665,
+    "weeks_of_traffic": 0.8646482311363719
+   },
+   {
+    "relative_lift": 0.1,
+    "n_per_arm": 7553,
+    "weeks_of_traffic": 0.22014792144861006
+   }
+  ],
+  "n_per_arm_5pct": 29665
+ }
+}
