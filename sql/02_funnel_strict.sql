@@ -13,12 +13,12 @@ WITH ordered AS (
            MIN(event_time) FILTER (WHERE event_type = 'cart') OVER (PARTITION BY user_session, product_id) AS first_cart
     FROM actions
     WINDOW w AS (PARTITION BY user_session, product_id
-                 ORDER BY event_time, CASE event_type WHEN 'cart' THEN 1 ELSE 2 END)
+                 ORDER BY event_time, CASE event_type WHEN 'cart' THEN 1 ELSE 2 END, price)
 )
 SELECT user_id, user_session, product_id,
-       ANY_VALUE(category_id)   AS category_id,
-       ANY_VALUE(category_code) AS category_code,
-       ANY_VALUE(brand)         AS brand,
+       MIN(category_id)         AS category_id,
+       MIN(category_code)       AS category_code,
+       MIN(brand)               AS brand,
        MIN_BY(price, action_number)                                    AS price,
        ANY_VALUE(first_cart)                                           AS first_cart,
        MIN(event_time) FILTER (WHERE event_type = 'purchase')          AS first_purchase,

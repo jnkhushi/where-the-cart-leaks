@@ -1,5 +1,7 @@
 # Where the cart leaks
 
+**Khushi Jain** · Product analytics case study: funnel diagnosis, opportunity sizing and test design · SQL (DuckDB), Python
+
 ![Executive summary](reports/figures/summary.png)
 
 **Question.** Where does an online store lose the most purchases between viewing a product, adding it to the cart and buying it, what is that worth, and
@@ -16,17 +18,17 @@ It shows where shoppers drop out, not why. The test is designed but has not been
 ![Cart logging](reports/figures/tracking_break.png)
 
 Until 8 November the store logged a cart for fewer than 6 in 10 purchases. A dashboard built on the raw months would report that cart-to-purchase
-fell from 48% to 35%. Most of that is a logging change plus a purchase outage on 15 November. All cart results below therefore use 8–13 and 18–30 November, when 96% to
+fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November, when purchases went unrecorded and then spiked, puts November back at 46%. All cart results below therefore use 8–13 and 18–30 November, when 96% to
 99% of purchases have a logged cart. The [data-quality report](reports/data_quality.md) covers every other rule.
 
 ## Where carts leak
 
 ![Segments](reports/figures/segments.png)
 
-| Starting hypothesis | Result | Evidence (clean window, same session) |
+| Starting hypothesis | Result | Evidence (clean window, same session unless stated) |
 |---|---|---|
 | Expensive products leak more | **Not supported at the cart** | Products at 500 and over: 52% of carted products bought. Under 50: 35%. Within a category, price makes little difference |
-| Expensive carts hold more abandoned value | **Supported** | Products at 500 and over are 14% of carts and 50% of abandoned value |
+| Expensive carts hold more abandoned value | **Supported** | Products at 500 and over are 14% of carts and 50% of abandoned value (carts from 18–23 November, followed for 7 days) |
 | New and returning users differ | **Supported, and the largest gap** | Bought before: 62%. New: 42%. Visited before but never bought: 30%. The gap to past buyers holds in every category |
 | Missing brand or category goes with weaker conversion | **Supported as an association** | Products with no brand complete 8.5 points less often, or 6.6 points at the same category mix. Brand may stand in for other product differences |
 
@@ -73,8 +75,7 @@ and price band, not a different mix. This is a season comparison. Shoppers may h
 ## Read more
 
 [Product analytics brief](reports/brief.md) ([PDF](reports/brief.pdf)) · [Metric dictionary](docs/metric_dictionary.md) · [Methodology](docs/methodology.md) ·
-[Mixpanel mapping](docs/mixpanel_reconciliation.md) (guide only, not run) · [Tableau plan](docs/tableau_plan.md) (extracts ready, not published) ·
-[Interview preparation](docs/interview_prep.md)
+[Mixpanel mapping](docs/mixpanel_reconciliation.md) (guide only, not run) · [Tableau plan](docs/tableau_plan.md) (extracts ready, not published)
 
 ## Reproduce it
 

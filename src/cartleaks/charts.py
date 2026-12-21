@@ -72,7 +72,7 @@ def segments(r):
     _bars(axes[1], [x[3:] for x in p.segment], p.rate, p.lo, p.hi, GREY)
     axes[0].set_xlabel("Carted products bought in the same session")
     axes[1].set_xlabel("Same measure, by product price")
-    _finish(fig, "segments", "Carts leak most among visitors who have never bought, not among expensive products",
+    _finish(fig, "segments", "Carts leak most among returning visitors who have never bought, not at high prices",
             "Clean window, 8–13 and 18–30 November. Thin lines: 95% intervals, resampling users.", 0.83)
 
 
@@ -170,7 +170,7 @@ def summary(r):
     fig = plt.figure(figsize=(12, 6.75))
     fig.text(0.045, 0.93, "Test a saved-cart reminder for shoppers who come back", fontsize=23, fontweight="semibold", va="top")
     fig.text(0.045, 0.85, "Shoppers who leave a cart usually return within a week. When they do, most still don't buy.", fontsize=13, color=MUTED, va="top")
-    cards = [(pct(s.loc["Visited before", "rate"]), "of carted products are bought by visitors\nwho never bought before, against "
+    cards = [(pct(s.loc["Visited before", "rate"]), "of products carted by returning visitors\nwho never bought are bought, against "
               + pct(s.loc["Bought before", "rate"]) + "\nfor past buyers"),
              (pct(o.return_rate), "of shoppers with a cart left for an hour\nreturn within 7 days, typically after\nabout "
               f"{o.median_hours_to_return:.0f} hours"),
@@ -187,7 +187,7 @@ def summary(r):
         x = 0.045 + i * 0.31
         fig.text(x, 0.365, h, fontsize=13.5, fontweight="semibold", va="top")
         fig.text(x, 0.305, t, fontsize=12, va="top", linespacing=1.45)
-    fig.text(0.045, 0.05, "REES46 multi-category store, 8–13 and 18–30 November 2019. Earlier cart data is excluded because carts were only partly logged. "
+    fig.text(0.045, 0.035, "REES46 multi-category store, 8–13 and 18–30 November 2019. Earlier cart data is excluded because carts were only partly logged.\n"
              "Observational data: it shows where shoppers drop out, not why.", fontsize=9.5, color=MUTED)
     fig.savefig(c.FIGURES / "summary.png", dpi=150)
     plt.close(fig)

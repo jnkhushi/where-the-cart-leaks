@@ -79,7 +79,7 @@ def main(sql):
         **{k: records(sql["04"][k]) for k in ("time_to_purchase", "median_time", "abandoned_value", "abandoned_by_price", "return_opportunity")},
         cohorts=records(sql["05"]["repeat_rate_30d"]), decomposition=dict(totals=totals, parts=records(parts)),
         brand_gap=brand_gap(sql["03"]["user_type_within_category"]),
-        sensitivity=records(sql["07"]["sensitivity"]), validation=records(sql["07"]["validation"]),
+        sensitivity=records(sql["07"]["sensitivity"]), return_definition=records(sql["07"]["return_definition"]), validation=records(sql["07"]["validation"]),
         scenarios=scenarios(o), experiment=experiment(o),
     )
     c.REPORTS.mkdir(exist_ok=True)

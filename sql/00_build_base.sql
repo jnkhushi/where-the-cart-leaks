@@ -35,7 +35,7 @@ CREATE OR REPLACE TABLE pair_views (
 -- name: pair_views_insert (per bucket)
 INSERT INTO pair_views
 SELECT user_id, user_session, product_id,
-       ANY_VALUE(category_id), ANY_VALUE(category_code), ANY_VALUE(brand),
+       MIN(category_id), MIN(category_code), MIN(brand),
        MIN_BY(price, event_time), MIN(event_time), COUNT(*)
 FROM events
 WHERE event_type = 'view'

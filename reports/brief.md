@@ -29,7 +29,7 @@ All formulas are in the metric dictionary.
 
 Before 8 November, fewer than 6 in 10 purchases on any day have a logged cart. From that day nearly all do. On 15 November carts continue but no purchase is recorded, followed by a sale-sized
 spike. Cart results therefore use only 8–13 and 18–30 November. This removes 42 of 61 days from cart analysis, and it is the most important decision in this brief: with the raw data, the team
-would be chasing a fall from 48% to 35% that is mostly not shopper behaviour.
+would be chasing a fall from 48% to 35%. Leaving out 14–17 November alone puts November back at 46%, and October's rate covers only the carts that were logged.
 
 Purchases are logged on every other day, so October and November can still be compared on purchases.
 
@@ -62,10 +62,10 @@ even if nothing changed: the data starts on 1 October, so the first weeks collec
 
 | Hypothesis | What would refute it | Result | Limits |
 |---|---|---|---|
-| H1. Expensive products leak more | Equal or higher completion at high prices | **Refuted at the cart.** 52% at 500 and over against 35% under 50. Within a category, price quartiles usually differ by a few points, in no consistent direction. View-to-cart is lower at 500 and over (3.9% against 5.4% under 50), but does not fall steadily with price | Price bands differ in products; 76% of carts at 500 and over are smartphones |
+| H1. Expensive products leak more | Equal or higher completion at high prices | **Not supported at the cart.** 52% at 500 and over against 35% under 50. Within a category, price quartiles usually differ by a few points, in no consistent direction. View-to-cart is lower at 500 and over (3.9% against 5.4% under 50), but does not fall steadily with price | Price bands differ in products; 76% of carts at 500 and over are smartphones |
 | H2. Expensive carts hold more of the abandoned value | A value share close to their share of carts | **Supported.** 14% of carts, 50% of abandoned value | Follows partly from arithmetic: expensive items are worth more |
 | H3. New and returning users differ | Overlapping rates, or a gap that vanishes within category | **Supported.** Holds in every category for past buyers | Past buyers may simply have more intent. History before October is unseen |
-| H4. Missing brand or category goes with weaker conversion | No gap at the same category mix | **Supported as an association.** 8.5 points for brand, 6.6 at the same category mix | Unbranded products may differ in quality or stock |
+| H4. Missing brand or category goes with weaker conversion | No gap at the same category mix | **Supported as an association.** 8.5 points for brand, 6.6 at the same category mix. Products with no category code complete at 37% | Unbranded products may differ in quality or stock |
 
 The common idea of offering instalments on expensive carts rests on H1, so it is not where to start.
 

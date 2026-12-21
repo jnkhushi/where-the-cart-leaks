@@ -7,4 +7,5 @@ data/parquet/
 data/tmp/
 *.duckdb
 *.duckdb.wal
-*.tmp.html
+*.tmp.*
+private/

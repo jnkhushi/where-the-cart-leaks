@@ -6,7 +6,7 @@ import pytest
 
 from cartleaks.config import ROOT
 
-DOCS = ["README.md", "reports/brief.md", "reports/data_quality.md", "docs/interview_prep.md", "docs/methodology.md"]
+DOCS = ["README.md", "reports/brief.md", "reports/data_quality.md", "docs/methodology.md"]
 
 
 @pytest.fixture(scope="module")
@@ -38,14 +38,29 @@ def quoted(results):
              f"{abs(t['mix']) * 100:.2f} points", f"{abs(t['rate']) * 100:.2f} points", *[f"{s['n_per_arm']:,}" for s in e["sizes"]],
              p0(o.stalled_users["Never bought in the data"] / al.stalled_users), f"({p1(seg.view_to_cart['5. 500 and over'])} against {p1(seg.view_to_cart['1. Under 50'])}",
              p0(min(k["repeat_rate_30d"] for k in r["cohorts"] if k["repeat_rate_30d"])), p0(max(k["repeat_rate_30d"] for k in r["cohorts"] if k["repeat_rate_30d"]))]
+    rd = r["return_definition"][0]
+    daily = pd.read_csv(ROOT / "reports" / "tableau" / "daily.csv")
+    nov = next(x for x in r["strict_funnel"] if x["month"] == "2019-11" and x["unit"].startswith("product"))
+    octo = next(x for x in r["strict_funnel"] if x["month"] == "2019-10" and x["unit"].startswith("product"))
+    five = pd.DataFrame(r["sensitivity"]).set_index("scenario")
+    main, wide = five.loc["1. Main analysis"], five.loc["5. Keep the 14-17 Nov outage and sale"]
+    outage_carts, outage_buys = wide.carted - main.carted, wide.carted * wide.cart_to_purchase - main.carted * main.cart_to_purchase
+    trend = [f"{p0(octo['bought_after_cart'] / octo['carted'])} to {p0(nov['bought_after_cart'] / nov['carted'])}",
+             f"November back at {p0((nov['bought_after_cart'] - outage_buys) / (nov['carted'] - outage_carts))}"]
+    assert daily.cart_coverage[daily.day < "2019-11-08"].max() < 0.6
     q = r["quality"]
     v, tt, ph = q["volume_checks"][0], pd.DataFrame(q["totals_by_type"]), pd.DataFrame(q["purchase_history_checks"])
+    cover = pd.read_csv(ROOT / "reports" / "tableau" / "cart_coverage.csv")
+    outage = cover[cover.day == "2019-11-15"]
+    assert outage.purchased_pairs.sum() == 0
     dq = [f"{v[k]:,.0f}" for k in ("event_rows", "users", "sessions", "repeated_rows", "bot_events", "sessions_over_24h")]
+    dq += [f"{outage.carted_pairs.sum():,} carted products", f"{v['bot_users']:.0f} users", trend[1]]
     dq += [f"{tt[k].sum():,}" for k in ("zero_price", "price_2500_plus", "no_category_code", "no_brand", "no_session")]
     dq += [f"{ph[k].sum():,}" for k in ("without_prior_view", "without_prior_cart")]
     dq += [f"| {p1(s['cart_to_purchase'])} | {p1(s['under_100'])} | {p1(s['from_100'])} |" for s in r["sensitivity"][1:]]
-    return {"README.md": core + shares + rows, "reports/brief.md": core + shares + rows + brief, "reports/data_quality.md": dq,
-            "docs/interview_prep.md": core[:9] + [f"{r['brand_gap']['adjusted'] * 100:.1f} at the same"], "docs/methodology.md": [p0(time["1 hour"])]}
+    return {"README.md": core + shares + rows + trend, "reports/brief.md": core + shares + rows + brief + trend, "reports/data_quality.md": dq,
+            "docs/methodology.md": [p0(time["1 hour"]), f"{p1(rd['return_rate'])} return and {p1(rd['recovery_rate_among_returners'])} of them buy, "
+                                   f"against {p1(al.return_rate)} and {p1(al.recovery_rate_among_returners)}"]}
 
 
 @pytest.mark.parametrize("doc", DOCS)

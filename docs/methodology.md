@@ -40,6 +40,7 @@ everyone looks new.
 
 Carts from 18–23 November are used because they have 7 full days of follow-up and do not touch the outage. Purchases of another product in the same category, from 1 day before to 7 days after the cart, count as substitution, not abandonment. A cart is "stalled" if neither
 it nor a substitute has been bought after one hour, because 94% of eventual purchases have happened by then. A return is any product view from 1 hour to 7 days after the first stalled cart.
+Requiring a 30-minute break in activity before that view changes little: 59.1% return and 17.5% of them buy, against 59.2% and 17.7%.
 
 ## Cohorts
 

@@ -13,12 +13,12 @@ If the store logs every cart, nearly every purchase should have a cart before it
 | 1 October – 7 November | Between 29% and 56% of purchases per day have a logged cart, moving in overnight steps while purchases stay level. In apparel it is almost none | Not used for any cart metric |
 | **8–13 and 18–30 November** | 96% to 99% of purchases each day have a logged cart, and coverage is similar across categories | **Clean window for cart metrics** |
 | 14 November | Carts double, few purchases follow | Excluded |
-| 15 November | 320,598 carted products and **no purchases at all** | Excluded: purchases were not logged, or checkout was down |
-| 16–17 November | Purchases reach about 7 times a normal day on the 17th | Excluded: a sale, late-logged orders, or both |
+| 15 November | 319,340 carted products and **no purchases at all** | Excluded: purchases were not logged, or checkout was down |
+| 16–17 November | Purchases reach more than 7 times a normal day on the 17th | Excluded: a sale, late-logged orders, or both |
 
 The data cannot say whether the change on 8 November was a tracking fix or a new checkout flow, for example the end of a "buy now" button that
 skipped the cart. Either way, cart rates before and after are not comparable. Taken at face value, the raw months show cart-to-purchase falling from 48% in October to
-35% in November. That fall is mostly an artefact.
+35% in November. Leaving out 14–17 November alone puts November back at 46%, so most of that fall is an artefact.
 
 ## Rules and what they affect
 

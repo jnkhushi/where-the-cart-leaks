@@ -2505,6 +2505,15 @@
    "from_100": 0.5058645100102844
   }
  ],
+ "return_definition": [
+  {
+   "stalled_users": 99343,
+   "returned_users": 58724,
+   "recovered_users": 10297,
+   "return_rate": 0.5911236825946469,
+   "recovery_rate_among_returners": 0.17534568489884886
+  }
+ ],
  "validation": [
   {
    "rule": "pair has one row per user, session and product",

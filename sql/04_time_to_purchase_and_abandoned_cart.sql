@@ -7,8 +7,8 @@
 -- follow-up before the data ends, and with no overlap with the 14-17 November outage.
 CREATE OR REPLACE TABLE carts_7d AS
 WITH carted AS (
-    SELECT user_id, product_id, ANY_VALUE(category_id) AS category_id, ANY_VALUE(category_code) AS category_code,
-           ANY_VALUE(brand) AS brand, MIN(event_time) AS carted_at, MIN_BY(price, event_time) AS price
+    SELECT user_id, product_id, MIN(category_id) AS category_id, MIN(category_code) AS category_code,
+           MIN(brand) AS brand, MIN(event_time) AS carted_at, MIN_BY(price, (event_time, price)) AS price
     FROM actions
     WHERE event_type = 'cart' AND event_time >= TIMESTAMP '2019-11-18' AND event_time < TIMESTAMP '2019-11-24'
     GROUP BY user_id, product_id
@@ -98,9 +98,9 @@ visits AS (
     FROM per_user u JOIN late_views p ON p.user_id = u.user_id
     GROUP BY u.user_id
 ),
--- Outcome: bought a stalled product, or another product of the same category, within 7 days of the stalled cart
+-- Outcome (ties in time go to the lower price, so reruns agree): bought a stalled product, or another product of the same category, within 7 days of the stalled cart
 outcome AS (
-    SELECT c.user_id, MIN(c.bought_time) AS recovered_at, MIN_BY(c.bought_price, c.bought_time) AS recovered_price
+    SELECT c.user_id, MIN(c.bought_time) AS recovered_at, MIN_BY(c.bought_price, (c.bought_time, c.bought_price)) AS recovered_price
     FROM cart_buys c SEMI JOIN stalled s USING (user_id, product_id)
     WHERE c.is_late GROUP BY c.user_id
 )

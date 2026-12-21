@@ -23,6 +23,27 @@ SELECT scenario, COUNT(*) AS carted, AVG(bought::INT) AS cart_to_purchase,
        AVG(bought::INT) FILTER (WHERE is_low) AS under_100, AVG(bought::INT) FILTER (WHERE NOT is_low) AS from_100
 FROM scenario GROUP BY scenario ORDER BY scenario;
 
+-- name: return_definition
+-- The main analysis calls any product view 1 hour to 7 days after the stalled cart a return. A stricter reading also requires
+-- a real break: at least 30 minutes with no activity of any kind before that view. Do the two agree?
+WITH activity AS (
+    SELECT e.user_id, e.event_type, e.event_time,
+           LAG(e.event_time) OVER (PARTITION BY e.user_id ORDER BY e.event_time) AS previous_time
+    FROM events e SEMI JOIN stalled_users s ON s.user_id = e.user_id
+    WHERE e.event_date >= DATE '2019-11-17' AND e.price > 0
+),
+strict AS (
+    SELECT s.user_id, MIN(a.event_time) AS returned_after_break
+    FROM stalled_users s JOIN activity a ON a.user_id = s.user_id
+     AND a.event_time >= s.stalled_at + INTERVAL 1 HOUR AND a.event_time < s.stalled_at + INTERVAL 7 DAY
+    WHERE a.event_type = 'view' AND (a.previous_time IS NULL OR a.event_time - a.previous_time >= INTERVAL 30 MINUTE)
+    GROUP BY s.user_id
+)
+SELECT COUNT(*) AS stalled_users, COUNT(returned_after_break) AS returned_users,
+       COUNT(*) FILTER (WHERE recovered_at >= returned_after_break) AS recovered_users,
+       COUNT(returned_after_break) / COUNT(*) AS return_rate, recovered_users / returned_users AS recovery_rate_among_returners
+FROM stalled_users LEFT JOIN strict USING (user_id);
+
 -- name: validation
 -- Every `problems` value must be 0. The tests fail if one is not.
 SELECT 'pair has one row per user, session and product' AS rule,
