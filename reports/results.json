@@ -2508,10 +2508,10 @@
  "return_definition": [
   {
    "stalled_users": 99343,
-   "returned_users": 58724,
-   "recovered_users": 10297,
-   "return_rate": 0.5911236825946469,
-   "recovery_rate_among_returners": 0.17534568489884886
+   "returned_users": 58744,
+   "recovered_users": 10306,
+   "return_rate": 0.5913250052847207,
+   "recovery_rate_among_returners": 0.17543919379000408
   }
  ],
  "validation": [

@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
-from cartleaks import analyse, charts, config as c, prepare  # noqa: E402
+from cartleaks import analyse, app_data, charts, config as c, prepare  # noqa: E402
 
 
 def download(name):
@@ -42,4 +42,5 @@ if __name__ == "__main__":
         (c.REPORTS / "load_log.json").write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", newline="\n")
     analyse.main(analyse.run_sql(skip_build=skip))
     charts.build_all()
-    print("Done: reports/results.json, reports/tableau/*.csv, reports/figures/*.png")
+    app_data.build()
+    print("Done: reports/results.json, reports/tableau/*.csv, reports/figures/*.png, reports/app_data/*.parquet")

@@ -1,6 +1,6 @@
 # Where the cart leaks
 
-**Khushi Jain** · Product analytics case study: funnel diagnosis, opportunity sizing and test design · SQL (DuckDB), Python
+**Khushi Jain** · Product analytics case study: funnel diagnosis, opportunity sizing and test design · SQL (DuckDB), Python, Streamlit
 
 ![Executive summary](reports/figures/summary.png)
 
@@ -18,7 +18,7 @@ It shows where shoppers drop out, not why. The test is designed but has not been
 ![Cart logging](reports/figures/tracking_break.png)
 
 Until 8 November the store logged a cart for fewer than 6 in 10 purchases. A dashboard built on the raw months would report that cart-to-purchase
-fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November, when purchases went unrecorded and then spiked, puts November back at 46%. All cart results below therefore use 8–13 and 18–30 November, when 96% to
+fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November, when recorded purchases fell to zero and then spiked, puts November back at 46%. All cart results below therefore use 8–13 and 18–30 November, when 96% to
 99% of purchases have a logged cart. The [data-quality report](reports/data_quality.md) covers every other rule.
 
 ## Where carts leak
@@ -43,13 +43,13 @@ compare and save. The reachable part is the 48,377 shoppers who came back and st
 
 | If this share of them bought (scenario) | Extra buyers per week | Value per week | Lift needed in the test metric |
 |---|---|---|---|
-| 1% | 564 | 0.13M | 5% |
-| 5% | 2,822 | 0.63M | 23% |
-| 10% | 5,644 | 1.26M | 46% |
-| 15% | 8,466 | 1.89M | 70% |
+| 1% | 564 | 0.13M | 4.6% |
+| 5% | 2,822 | 0.63M | 23.2% |
+| 10% | 5,644 | 1.26M | 46.3% |
+| 15% | 8,466 | 1.89M | 69.5% |
 
-Value uses the average price of the purchases returning shoppers do make (223). The data does not state its currency. I would plan on the first row; the others need
-unusually large lifts.
+Value uses the average price of the purchases returning shoppers do make (223.21). The data does not state its currency. I would plan on the first row; the others need
+unusually large lifts. The 4.6% lift in the first row is slightly below the 5% the test below is sized to detect, so detecting it reliably would take 34,478 shoppers per group.
 
 ## The proposed test
 
@@ -71,6 +71,21 @@ and price band, not a different mix. This is a season comparison. Shoppers may h
 - User types describe who converts. They do not show that having bought before *causes* completion.
 - "New" means not seen since 1 October. Longer histories are invisible, and early purchase cohorts look more loyal than they are.
 - Return visits are measured on six clean days, 18–23 November.
+
+## Explore it
+
+![Overview page of the app](reports/figures/app.png)
+
+A Streamlit app with seven pages: overview, funnel, customers, cart abandonment, product and price, experiment lab, and SQL and method. Visitors can filter by date, category, price,
+brand and customer type, change how long a return is counted, and size the test. The lab holds a design and calculators only, because the test has not been run.
+
+```
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+The app reads the published results and six small summary tables (under 250 KB, no user or session IDs), so it needs no download or database.
+`src/cartleaks/app_data.py` builds those tables and stops if any total differs from the published results.
 
 ## Read more
 
@@ -104,3 +119,4 @@ Set `CARTLEAKS_MEMORY` (default `2GB`) and `CARTLEAKS_THREADS` (default 4) to su
 | `05_cohorts_and_retention` | Do first-time buyers come back within 30 days? |
 | `06_october_november_mix_and_rates` | Did shoppers change, or what they looked at? |
 | `07_sensitivity_and_validation` | Do the findings survive other choices? |
+| `08_app_extracts` | What are the smallest tables the app needs to filter results exactly? |

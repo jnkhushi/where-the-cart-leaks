@@ -43,8 +43,8 @@ Cart-to-purchase, same product and session:
 | Choice | Overall | Under 100 | 100 and over |
 |---|---|---|---|
 | **Main analysis** | 44.9% | 36.7% | 50.0% |
-| Drop Black Friday (29 November) | 44.9% | 36.6% | 50.1% |
-| Drop sessions over 24 hours | 44.9% | 36.6% | 50.0% |
+| Drop Black Friday (29 November) | 44.9% | 36.6% | 50.0% |
+| Drop sessions over 24 hours | 44.9% | 36.7% | 50.0% |
 | Count carts with no logged view | 44.9% | 36.7% | 50.0% |
 | Keep 14–17 November | 33.8% | 30.0% | 35.6% |
 | October instead | 48.5% | 39.9% | 50.6% |

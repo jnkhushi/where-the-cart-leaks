@@ -9,3 +9,4 @@ data/tmp/
 *.duckdb.wal
 *.tmp.*
 private/
+.claude/

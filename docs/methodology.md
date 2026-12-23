@@ -24,6 +24,7 @@ time), and `ROW_NUMBER` finds purchases that arrive with no earlier action. Buyi
 - **Resampled unit: the user.** One person can cart many products, and those are not independent. Resampling products would make the intervals too narrow.
 - 2,000 resamples, 95% percentile intervals, seed 20191001.
 - Users with identical counts are grouped and drawn together (multinomial counts). This is the same bootstrap, but quick enough for millions of users. Tests check it against known formulas.
+- The app also shows intervals for combined filters. Those use the usual formula for a ratio with users as clusters, from sums stored for each combination. For every published segment it lands within 0.4 points of the bootstrap ends, which a test checks.
 - With this much data the intervals are narrow. The larger risk is bias, such as seasonality and what the logging misses, and no interval shows that.
 
 ## Splitting a change into mix and rate
@@ -41,6 +42,18 @@ everyone looks new.
 Carts from 18–23 November are used because they have 7 full days of follow-up and do not touch the outage. Purchases of another product in the same category, from 1 day before to 7 days after the cart, count as substitution, not abandonment. A cart is "stalled" if neither
 it nor a substitute has been bought after one hour, because 94% of eventual purchases have happened by then. A return is any product view from 1 hour to 7 days after the first stalled cart.
 Requiring a 30-minute break in activity before that view changes little: 59.1% return and 17.5% of them buy, against 59.2% and 17.7%.
+
+Timestamps are whole seconds, so events by one shopper in the same second have no recorded order. The stricter check treats them as one moment and measures the break back to the last earlier second.
+A cart logged in the same second as a view therefore does not count as activity before that view. Putting tied events in funnel order (view, cart, purchase) gives the same answer for every shopper.
+
+## Scenario value
+
+- extra buyers per week = shoppers who returned and did not buy × share won back × 7 ÷ 6, because the carts cover six days
+- value per week = extra buyers per week × average price of the purchases returning shoppers make
+- relative lift needed = shoppers won back ÷ returning shoppers who already buy
+
+The analysis and the app use the same function and the unrounded average price (223.21 to two decimals). Figures are rounded only when shown, so a 1% share gives 125,978 a week in both.
+In the app, the purchase value moves as a percentage of that average, and 0% is the published case. These are scenarios, not forecasts.
 
 ## Cohorts
 

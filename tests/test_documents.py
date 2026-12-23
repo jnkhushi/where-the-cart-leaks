@@ -28,7 +28,7 @@ def quoted(results):
     shares = [f"{p0(top.carts / ab.carts.sum())} of carts", f"{p0(top.abandoned_value / ab.abandoned_value.sum())} of abandoned value",
               p0(time["5 minutes"]), p0(time["1 hour"]), p2(t["before"]), p2(t["after"]), f"{round(e['eligible_per_week']):,}", p1(e["baseline"]),
               f"{r['brand_gap']['raw'] * 100:.1f} points", f"{r['brand_gap']['adjusted'] * 100:.1f}"]
-    rows = [f"| {s['recovery']:.0%} | {s['extra_buyers_per_week']:,.0f} | {s['value_per_week'] / 1e6:.2f}M | {s['implied_relative_lift']:.0%} |" for s in r["scenarios"]]
+    rows = [f"| {s['recovery']:.0%} | {s['extra_buyers_per_week']:,.0f} | {s['value_per_week'] / 1e6:.2f}M | {s['implied_relative_lift']:.1%} |" for s in r["scenarios"]]
     g = r["gaps"][0]
     conv = pd.DataFrame(r["conversion"]).set_index(["unit", "period"]).conversion
     clean = seg[seg.dimension == "user_type"]

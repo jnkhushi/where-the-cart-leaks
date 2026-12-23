@@ -3,7 +3,7 @@
 ## Rules that apply to every metric
 
 - **Clean window:** 8–13 and 18–30 November 2019. All cart metrics use it unless stated. Before 8 November most purchases have no logged cart;
-  14–17 November is a purchase-logging outage and the sale around it. Defined once, in `sql/01_metric_definitions.sql` (`window_days`).
+  14–17 November covers the outage, a day with no recorded purchases, and the sale-sized spike after it. Defined once, in `sql/01_metric_definitions.sql` (`window_days`).
 - **Order of events:** view, then cart, then purchase. Timestamps have one-second resolution, so a tie counts as in order.
 - **Excluded everywhere:** exact repeats of cart and purchase events, events priced at zero, events with no session ID, and users with more than
   500 views in one day. Counts are in the [data-quality report](../reports/data_quality.md).

@@ -6,7 +6,6 @@ import pandas as pd
 from . import config as c, db, stats
 
 RECOVERY = [0.01, 0.05, 0.10, 0.15]  # scenarios, not measurements
-CART_DAYS = 6                        # 18-23 November
 
 
 def records(df):
@@ -50,13 +49,11 @@ def brand_gap(d):
 def scenarios(o):
     """Users who came back and did not buy x recovery rate x average price of the purchases that do happen."""
     left = o.returned_users - o.recovered_users
-    weekly = 7 / CART_DAYS
-    return [dict(recovery=r, extra_buyers_per_week=left * r * weekly, value_per_week=left * r * weekly * o.average_recovered_price,
-                 implied_relative_lift=left * r / o.recovered_users) for r in RECOVERY]
+    return [dict(recovery=r, **stats.scenario(left, o.recovered_users, r, o.average_recovered_price, c.CART_DAYS)) for r in RECOVERY]
 
 
 def experiment(o):
-    base, weekly = o.recovery_rate_among_returners, o.returned_users * 7 / CART_DAYS
+    base, weekly = o.recovery_rate_among_returners, o.returned_users * 7 / c.CART_DAYS
     sizes = [dict(relative_lift=x, n_per_arm=stats.n_per_arm(base, x), weeks_of_traffic=2 * stats.n_per_arm(base, x) / weekly) for x in (0.03, 0.05, 0.10)]
     return dict(baseline=base, eligible_per_week=weekly, sizes=sizes, n_per_arm_5pct=sizes[1]["n_per_arm"])
 

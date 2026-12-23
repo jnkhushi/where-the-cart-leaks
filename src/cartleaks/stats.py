@@ -47,6 +47,17 @@ def segment_rates(cells, keys, num, den, weight="users", n_boot=c.N_BOOT, seed=c
     return pd.DataFrame(rows), draws
 
 
+def clustered_ratio(num, den, nn, nd, dd, z=1.959964):
+    """Rate and 95% interval for sum(num)/sum(den) when each user contributes many products.
+
+    nn, nd and dd are sums over users of num x num, num x den and den x den. This is the usual linear approximation
+    for a ratio with users as clusters. It gives nearly the same interval as resampling users, without the user rows.
+    """
+    p = num / den
+    half = z * math.sqrt(max(0.0, nn - 2 * p * nd + p * p * dd)) / den
+    return p, max(0.0, p - half), min(1.0, p + half)
+
+
 def decompose(before, after, seg, num, den):
     """Split a change in an overall rate into mix and rate effects (midpoint weights, no residual).
 
@@ -67,6 +78,12 @@ def decompose(before, after, seg, num, den):
     totals = dict(before=float(overall_b), after=float(overall_a), change=float(overall_a - overall_b),
                   mix=float(out.mix_effect.sum()), rate=float(out.rate_effect.sum()))
     return out.rename_axis(seg).reset_index(), totals
+
+
+def scenario(not_recovered, recovered, share, value, days):
+    """What winning back a share of returning shoppers would mean per week. An assumption, not a forecast."""
+    extra = not_recovered * share * (7 / days)
+    return dict(extra_buyers_per_week=extra, value_per_week=extra * value, implied_relative_lift=not_recovered * share / recovered)
 
 
 def n_per_arm(p1, relative_lift, alpha=0.05, power=0.80):

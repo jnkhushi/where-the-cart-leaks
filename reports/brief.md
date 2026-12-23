@@ -13,7 +13,7 @@ The test needs 29,665 shoppers per group to detect a 5% relative lift. It has be
 ## 2. Business context
 
 The store sells electronics, appliances, clothing and more. The product team wants to know where purchases are lost between view, cart and purchase, and which fix deserves the first test.
-Every extra step in that path costs sales, but the steps lose different people for different reasons.
+The data shows where shoppers drop out and which shoppers they are. It cannot show why.
 
 ## 3. How things are measured
 
@@ -86,16 +86,16 @@ Carts from 18–23 November left 25.5M unbought after 7 days, in the data's unst
 
 The reachable group is smaller: **48,377 shoppers who returned within a week and did not buy.**
 
-Value per week = shoppers × share won back × 7/6 (six days to a week) × 223 (average price of the purchases returning shoppers make)
+Value per week = shoppers × share won back × 7/6 (six days to a week) × 223.21 (average price of the purchases returning shoppers make)
 
 | Share won back (scenario) | Extra buyers per week | Value per week | Relative lift this implies |
 |---|---|---|---|
-| 1% | 564 | 0.13M | 5% |
-| 5% | 2,822 | 0.63M | 23% |
-| 10% | 5,644 | 1.26M | 46% |
-| 15% | 8,466 | 1.89M | 70% |
+| 1% | 564 | 0.13M | 4.6% |
+| 5% | 2,822 | 0.63M | 23.2% |
+| 10% | 5,644 | 1.26M | 46.3% |
+| 15% | 8,466 | 1.89M | 69.5% |
 
-The first row matches the smallest effect the test is built to detect. The others are included for scale and would be unusually good results. Peak-season traffic makes all of them optimistic for a normal month.
+The first row implies a 4.6% lift, slightly below the 5% the test is sized to detect, so a test of 29,665 per group could miss it. Detecting 4.6% with the same power would take 34,478 per group. The other rows are included for scale and would be unusually good results. Peak-season traffic makes all of them optimistic for a normal month.
 
 ## 10. Recommendation
 

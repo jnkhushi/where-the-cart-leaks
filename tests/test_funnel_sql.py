@@ -1,5 +1,6 @@
 """Funnel ordering, exclusions and cohorts on events with known answers."""
 import datetime as dt
+import itertools
 
 import pytest
 
@@ -87,3 +88,35 @@ def test_repeat_rate_needs_a_later_day_and_full_follow_up():
     assert first.repeat_rate_30d == pytest.approx(1 / 3)
     late = r[r.index >= r.index[0] + dt.timedelta(days=40)]
     assert not late.has_full_30_days.any() and late.repeat_rate_30d.isna().all()
+
+
+def stricter_return(rows):
+    """Run the return-visit SQL on a stalled cart at 10:01 plus `rows`; return (returned users, recovered users)."""
+    con = funnel([event("2019-11-20 10:00:00", "view", 1, 1, "s1"), event("2019-11-20 10:01:00", "cart", 1, 1, "s1"), *rows])
+    db.run_file(con, "01_metric_definitions.sql")
+    db.run_file(con, "03_segment_funnel.sql")
+    db.run_file(con, "04_time_to_purchase_and_abandoned_cart.sql")
+    r = db.run_file(con, "07_sensitivity_and_validation.sql", only=["return_definition"])["return_definition"].iloc[0]
+    assert r.stalled_users == 1
+    return r.returned_users, r.recovered_users
+
+
+def test_stricter_return_does_not_depend_on_the_order_of_tied_events():
+    # After a break, a view, a cart and a purchase share one second. The break came before all of them, however the rows are stored.
+    tied = [event("2019-11-20 15:00:00", kind, 1, 1, "s2") for kind in ("view", "cart", "purchase")]
+    assert {stricter_return(list(order)) for order in itertools.permutations(tied)} == {(1, 1)}
+
+
+def test_stricter_return_counts_activity_in_an_earlier_second():
+    # A cart one second before the view means there was no break before it. Sharing the view's second with another view changes nothing.
+    cart, views = event("2019-11-20 14:59:59", "cart", 2, 1, "s2"), [event("2019-11-20 15:00:00", "view", p, 1, "s2") for p in (1, 2)]
+    assert stricter_return([cart, *views]) == stricter_return([*views, cart]) == (0, 0)
+
+
+def test_stricter_return_needs_a_view_and_a_full_30_minutes():
+    # 29:59 after the last activity is not a break; 30:00 is. A cart alone after a break is not a return.
+    early = [event("2019-11-20 14:59:59", "view", 1, 1, "s2")]
+    before = event("2019-11-20 14:30:00", "cart", 2, 1, "s2")
+    assert stricter_return([before, *early]) == (0, 0)
+    assert stricter_return([before, event("2019-11-20 15:00:00", "view", 1, 1, "s2")]) == (1, 0)
+    assert stricter_return([before]) == (0, 0)
