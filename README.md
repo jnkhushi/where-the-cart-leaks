@@ -1,8 +1,8 @@
 # Where the cart leaks
 
-**Khushi Jain** · Product analytics case study: funnel diagnosis, opportunity sizing and test design · SQL (DuckDB), Python, Streamlit
+**Khushi Jain** · E-commerce product analytics case study: funnel analysis, opportunity sizing and A/B test design · SQL (DuckDB), Python, Streamlit
 
-![Executive summary](reports/figures/summary.png)
+**[Open the live app](https://where-the-cart-leaks-jnkhushi.streamlit.app)** · If it has been idle, press the wake-up button and allow about 30 seconds.
 
 **Question.** Where does an online store lose the most purchases between viewing a product, adding it to the cart and buying it, what is that worth, and
 what should the product team test first?
@@ -10,8 +10,20 @@ what should the product team test first?
 **Answer.** Test a saved-cart reminder shown when a shopper comes back. Of the shoppers who left a cart unbought for an hour, 59% returned within a week, and only
 18% of those bought. Do not start with instalment or price messaging for expensive products: expensive carts convert better than cheap ones here.
 
-The data is 110 million real events from a large multi-category store, October and November 2019 ([REES46](docs/data_source.md)).
+The data is 110 million real clickstream events (views, carts and purchases) from a large multi-category e-commerce store, October and November 2019 ([REES46](docs/data_source.md)).
 It shows where shoppers drop out, not why. The test is designed but has not been run.
+
+![Overview page of the app: 59% of shoppers who left a cart came back within a week, and 18% of those bought](reports/figures/app.png)
+
+## What this project covers
+
+| Area | What was done | Where to look |
+|---|---|---|
+| Data quality | Found the days when cart tracking can be trusted, and set the rules for every other problem | [Data-quality report](reports/data_quality.md) |
+| Funnel analysis | Strict view, cart, purchase funnel by category, price, brand and customer segment | [SQL 02](sql/02_funnel_strict.sql), [SQL 03](sql/03_segment_funnel.sql) |
+| Customer behaviour | Time to purchase, cart abandonment, return visits and 30-day repeat purchase by cohort | [SQL 04](sql/04_time_to_purchase_and_abandoned_cart.sql), [SQL 05](sql/05_cohorts_and_retention.sql) |
+| Change over time | Split the October to November change into mix and conversion effects | [SQL 06](sql/06_october_november_mix_and_rates.sql) |
+| Experiment design | Opportunity sizing, primary metric, sample size and event tracking for an A/B test | [Brief](reports/brief.md), [tracking specification](docs/tracking_spec.md) |
 
 ## The first finding was about the data
 
@@ -21,7 +33,7 @@ Until 8 November the store logged a cart for fewer than 6 in 10 purchases. A das
 fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November, when recorded purchases fell to zero and then spiked, puts November back at 46%. All cart results below therefore use 8–13 and 18–30 November, when 96% to
 99% of purchases have a logged cart. The [data-quality report](reports/data_quality.md) covers every other rule.
 
-## Where carts leak
+## Funnel analysis: where carts leak
 
 ![Segments](reports/figures/segments.png)
 
@@ -36,7 +48,7 @@ fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November,
 
 ![Returns](reports/figures/returns.png)
 
-## What it could be worth
+## Opportunity sizing: what it could be worth
 
 Carts from 18–23 November left **25.5M** unbought after a week, excluding shoppers who bought a similar product instead. That is a ceiling, not lost revenue: people also use carts to
 compare and save. The reachable part is the 48,377 shoppers who came back and still did not buy.
@@ -51,7 +63,9 @@ compare and save. The reachable part is the 48,377 shoppers who came back and st
 Value uses the average price of the purchases returning shoppers do make (223.21). The data does not state its currency. I would plan on the first row; the others need
 unusually large lifts. The 4.6% lift in the first row is slightly below the 5% the test below is sized to detect, so detecting it reliably would take 34,478 shoppers per group.
 
-## The proposed test
+## The proposed A/B test
+
+![Summary of the proposed test](reports/figures/summary.png)
 
 On the first return visit, show the saved cart with current prices and a checkout button. Split shoppers 50/50 by user. The primary metric is the share who buy a
 carted product or one in the same category within 7 days, now 17.7%. Detecting a 5% relative lift needs **29,665 shoppers per group**. Traffic measured here (68,618
@@ -72,9 +86,7 @@ and price band, not a different mix. This is a season comparison. Shoppers may h
 - "New" means not seen since 1 October. Longer histories are invisible, and early purchase cohorts look more loyal than they are.
 - Return visits are measured on six clean days, 18–23 November.
 
-## Explore it
-
-![Overview page of the app](reports/figures/app.png)
+## Explore the app
 
 A Streamlit app with seven pages: overview, funnel, customers, cart abandonment, product and price, experiment lab, and SQL and method. Visitors can filter by date, category, price,
 brand and customer type, change how long a return is counted, and size the test. The lab holds a design and calculators only, because the test has not been run.
