@@ -1,6 +1,7 @@
 """The app must show the published results, work with every filter, and expose nothing private."""
 import json
 import re
+import shutil
 
 import pandas as pd
 import pytest
@@ -270,6 +271,17 @@ def test_missing_results_are_explained(tmp_path, monkeypatch):
         assert not at.exception and "missing or incomplete" in at.error[0].value
     finally:
         data.table.clear()
+
+
+def test_updated_results_replace_the_cached_ones(tmp_path, monkeypatch):
+    """A push updates the files under a running server. The next page load must read them."""
+    shutil.copytree(c.REPORTS / "tableau", tmp_path / "tableau")
+    old = json.loads((c.REPORTS / "results.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(c, "REPORTS", tmp_path)
+    for users in (99343, 77777):
+        old["return_opportunity"][0]["stalled_users"] = users
+        (tmp_path / "results.json").write_text(json.dumps(old) + " " * (users % 7), encoding="utf-8")
+        assert f"{users:,} shoppers left a cart" in body(open_page("overview"))
 
 
 def test_app_uses_only_results_files():

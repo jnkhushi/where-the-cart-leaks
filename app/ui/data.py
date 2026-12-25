@@ -37,9 +37,24 @@ def _published():
     return {(s["dimension"], s["segment"]): (s["lo"], s["hi"]) for s in results()["segments"]}
 
 
+@st.cache_resource
+def _loaded():
+    return {"files": None}
+
+
+def _refresh():
+    """Drop cached data when a results file has changed, so an update on a running server never mixes new pages with old results."""
+    paths = [c.REPORTS / "results.json", c.REPORTS / "tableau" / "daily.csv", *(c.APP_DATA / f"{name}.parquet" for name in TABLES)]
+    files = [(str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in paths]
+    if _loaded()["files"] != files:
+        st.cache_data.clear()
+        _loaded()["files"] = files
+
+
 def ready():
     """Stop with a helpful message if the results are missing."""
     try:
+        _refresh()
         results()
         coverage()
         for name in TABLES:
