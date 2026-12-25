@@ -4,7 +4,7 @@ import streamlit as st
 from ui import charts, components as ui, data, filters
 from ui.format import PRICES, brand, count, label, pct, product_type
 
-ui.page_title("Product and price", "The starting guess was that expensive products leak more. At the cart, the data shows the opposite.")
+ui.page_title("Product and price", "The starting guess was that expensive products leak more. At the cart, the data does not support that.")
 on = filters.bar("main_category", "user_type")
 bands = [(p, data.select(price_band=p, **on)) for p in PRICES]
 shown = [(label(p), f"{count(s.carted)} carted", s) for p, s in bands if s.enough]
@@ -30,8 +30,22 @@ with right:
     ui.note(f"Across all products, {pct(z.carted / z.viewed, 1)} of those at 500 and over are carted, against {pct(a.carted / a.viewed, 1)} under 50. The advantage of expensive products appears only after the cart.")
 
 ui.gap()
-ui.heading("Within a category, price matters much less", "Each category’s carted products, split by price into four groups. Rows usually change by a few points, in no consistent direction. All customers. Categories with too few carts for four groups are left out.")
-q = pd.DataFrame(data.results()["price_within_category"]).pivot(index="main_category", columns="price_quartile", values=["cart_to_purchase", "carted"])
+r = data.results()
+kinds = r["price_and_type"]
+left, right = st.columns([1.55, 1], gap="large")
+with left:
+    ui.heading("Product type predicts most of the price pattern", "If every cart completed at the average rate of its product type, whatever its price. All categories and customers; filters do not apply.")
+    ui.table(["Price", "Carted", "Bought in the same visit", "Expected from product type alone"],
+             [[label(k["price_band"]), count(k["carted"]), pct(k["cart_to_purchase"], 1), pct(k["expected"], 1)] for k in kinds], bold=(2,))
+with right:
+    gap_seen, gap_type = (kinds[-1][k] - kinds[0][k] for k in ("cart_to_purchase", "expected"))
+    ui.text(f"The dearest band completes {100 * gap_seen:.1f} points more often than the cheapest. Product type alone predicts {100 * gap_type:.1f} of them. For example, phones are expensive and convert well.")
+    ui.note(f"<b>Price and type cannot be fully separated.</b> Only {pct(kinds[0]['share_in_shared_types'])} of carts under 50 are in a product type that also has at least 100 carts at 500 and over. "
+            "Categories in the filter above are broad: electronics holds both phones and cheap headphones, so price still seems to matter there.")
+
+ui.gap()
+ui.heading("Within a product type, price matters little", "Each cart is ranked by price against others of the same product type, then totalled by category. Rows usually change by a few points, in no consistent direction. All customers. Categories with too few carts for four groups are left out.")
+q = pd.DataFrame(r["price_within_category"]).pivot(index="main_category", columns="price_quartile", values=["cart_to_purchase", "carted"])
 q = q.reindex(data.categories()).dropna()
 ui.heat("Category", ["Cheapest quarter", "Second", "Third", "Dearest quarter"],
         [(label(k), [(row["cart_to_purchase"][i], f"{label(k)}\n{pct(row['cart_to_purchase'][i], 1)} of {count(row['carted'][i])} carted products") for i in (1, 2, 3, 4)]) for k, row in q.iterrows()])

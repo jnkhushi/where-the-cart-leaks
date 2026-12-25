@@ -43,8 +43,19 @@ Carts from 18–23 November are used because they have 7 full days of follow-up 
 it nor a substitute has been bought after one hour, because 94% of eventual purchases have happened by then. A return is any product view from 1 hour to 7 days after the first stalled cart.
 Requiring a 30-minute break in activity before that view changes little: 59.1% return and 17.5% of them buy, against 59.2% and 17.7%.
 
+**What a return means.** A return is a view of any product, not of the carted one. To find the return, each product counts once per session, at its first view, so seeing the same page again in the same session does not count as coming back. Views from the return until 7 days after the cart are sorted into three groups: a carted product, only its category, or neither. These groups were added after
+the main analysis, to check the wording of the finding. Shoppers who looked at a carted product again bought more often, but they chose to look, so this does not show that a reminder would work.
+
+**Reference level.** The same measure for shoppers who viewed products on 18–23 November but neither carted nor bought anything on those days, counted from their first view: 38% return. They differ in intent, so this is context and not a control group.
+
 Timestamps are whole seconds, so events by one shopper in the same second have no recorded order. The stricter check treats them as one moment and measures the break back to the last earlier second.
 A cart logged in the same second as a view therefore does not count as activity before that view. Putting tied events in funnel order (view, cart, purchase) gives the same answer for every shopper.
+
+## Price and product type
+
+Clean window (8–13 and 18–30 November), products carted after a view in the same session. Each cart is given the average completion of its product type (`category_id`). The average of those by price band is what type alone would predict. The method gives type the credit for anything the two share,
+so it can overstate the role of type. The check from the other side is the price quartiles within each type, which are nearly flat. Few types contain both cheap and expensive products, so the data cannot fully separate them.
+Main categories are broader than product types. Electronics holds phones and cheap headphones, so a filter on electronics still shows a price pattern.
 
 ## Scenario value
 

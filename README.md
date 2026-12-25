@@ -7,13 +7,13 @@
 **Question.** Where does an online store lose the most purchases between viewing a product, adding it to the cart and buying it, what is that worth, and
 what should the product team test first?
 
-**Answer.** Test a saved-cart reminder shown when a shopper comes back. Of the shoppers who left a cart unbought for an hour, 59% returned within a week, and only
-18% of those bought. Do not start with instalment or price messaging for expensive products: expensive carts convert better than cheap ones here.
+**Answer.** Test a saved-cart reminder shown when a shopper comes back. Of the shoppers who left a cart unbought for an hour, 59% returned to the store within a week, and only
+18% of those bought. Do not start with instalment or price messaging for expensive products: they are not where carts leak.
 
 The data is 110 million real clickstream events (views, carts and purchases) from a large multi-category e-commerce store, October and November 2019 ([REES46](docs/data_source.md)).
 It shows where shoppers drop out, not why. The test is designed but has not been run.
 
-![Overview page of the app: 59% of shoppers who left a cart came back within a week, and 18% of those bought](reports/figures/app.png)
+![Overview page of the app: 59% of shoppers who left a cart returned to the store within a week, and 18% of those bought](reports/figures/app.png)
 
 ## What this project covers
 
@@ -39,7 +39,7 @@ fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November,
 
 | Starting hypothesis | Result | Evidence (clean window, same session unless stated) |
 |---|---|---|
-| Expensive products leak more | **Not supported at the cart** | Products at 500 and over: 52% of carted products bought. Under 50: 35%. Within a category, price makes little difference |
+| Expensive products leak more | **Not supported at the cart** | Products at 500 and over: 52% of carted products bought. Under 50: 35%. Product type alone predicts 16.0 of the 16.7 points between them, and within a type price makes little difference |
 | Expensive carts hold more abandoned value | **Supported** | Products at 500 and over are 14% of carts and 50% of abandoned value (carts from 18–23 November, followed for 7 days) |
 | New and returning users differ | **Supported, and the largest gap** | Bought before: 62%. New: 42%. Visited before but never bought: 30%. The gap to past buyers holds in every category |
 | Missing brand or category goes with weaker conversion | **Supported as an association** | Products with no brand complete 8.5 points less often, or 6.6 points at the same category mix. Brand may stand in for other product differences |
@@ -48,10 +48,13 @@ fell from 48% to 35%. Most of that is an artefact: leaving out 14–17 November,
 
 ![Returns](reports/figures/returns.png)
 
+**Returning to the store is not the same as returning for the cart.** A return here is a view of any product. Of the shoppers who returned, 52% looked at a product they had carted, 20% looked only at others in its
+category, and 27% at neither. Among shoppers who viewed products but carted nothing, 38% also returned within a week. They show less intent, so that gap is not an effect of carting.
+
 ## Opportunity sizing: what it could be worth
 
 Carts from 18–23 November left **25.5M** unbought after a week, excluding shoppers who bought a similar product instead. That is a ceiling, not lost revenue: people also use carts to
-compare and save. The reachable part is the 48,377 shoppers who came back and still did not buy.
+compare and save. The reachable part is the 48,377 shoppers who came back and still did not buy. The strongest case is the 22,582 of them who looked at a carted product again.
 
 | If this share of them bought (scenario) | Extra buyers per week | Value per week | Lift needed in the test metric |
 |---|---|---|---|
@@ -84,6 +87,7 @@ and price band, not a different mix. This is a season comparison. Shoppers may h
 - No order ID, device, traffic source, location, currency, stock or delivery cost. The store may already show saved carts; the data cannot tell.
 - User types describe who converts. They do not show that having bought before *causes* completion.
 - "New" means not seen since 1 October. Longer histories are invisible, and early purchase cohorts look more loyal than they are.
+- Cheap and expensive products are mostly different kinds of product: only 6% of carts under 50 are in a product type that also has at least 100 carts at 500 and over. Price and type cannot be fully separated.
 - Return visits are measured on six clean days, 18–23 November.
 
 ## Explore the app
@@ -108,7 +112,8 @@ The app reads the published results and six small summary tables (under 250 KB, 
 
 ![Method](reports/figures/method.png)
 
-Needs Python 3.12 and about 20 GB of free disk. The download is 4.6 GB. A full run was tested on a laptop with 8 GB of RAM.
+Needs Python 3.12 and about 20 GB of free disk. The download is 4.6 GB. An earlier version completed a full run on a laptop with 8 GB of RAM.
+The current version has not: after the latest changes its SQL files were run one at a time on data already converted, because memory was short.
 
 ```
 python -m venv .venv

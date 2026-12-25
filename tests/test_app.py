@@ -10,7 +10,7 @@ from cartleaks import app_data, config as c, stats
 from ui import data, filters
 
 ENTRY = str(c.ROOT / "app" / "streamlit_app.py")
-PAGES = {"overview": "Shoppers come back", "funnel": "Conversion funnel", "customers": "Customer behaviour", "cart_abandonment": "Cart abandonment", "product_and_price": "Product and price", "experiment_lab": "Experiment lab", "sql_and_method": "SQL and method"}
+PAGES = {"overview": "Most shoppers return", "funnel": "Conversion funnel", "customers": "Customer behaviour", "cart_abandonment": "Cart abandonment", "product_and_price": "Product and price", "experiment_lab": "Experiment lab", "sql_and_method": "SQL and method"}
 
 
 def open_page(name, **state):
@@ -205,10 +205,11 @@ def published(r):
     interval = lambda s: [p(s["rate"]), f"{p1(s['lo'])} to {p1(s['hi'])}", f"{n(s['n_carted'])} carted"]
     missed = o["returned_users"] - o["recovered_users"]
     returns = [n(o["stalled_users"]), n(o["returned_users"]), n(missed)]
+    seen, plain = r["return_content"], r["return_comparison"][0]
     nov = next(x for x in r["strict_funnel"] if x["month"] == "2019-11" and x["unit"].startswith("product"))
     value = sum(a["abandoned_value"] for a in r["abandoned_by_price"])
     return {
-        "overview": [*returns, p(o["return_rate"]), p(o["recovery_rate_among_returners"]), p1(e["baseline"]), p1(e["baseline"] * 1.05), n(e["n_per_arm_5pct"]), n(carted), p(bought / carted),
+        "overview": [*returns, f"{p(seen[0]['share_of_returners'])} of those who came back looked at a product they had carted", p(o["return_rate"]), p(o["recovery_rate_among_returners"]), p1(e["baseline"]), p1(e["baseline"] * 1.05), n(e["n_per_arm_5pct"]), n(carted), p(bought / carted),
                      *(p(s["rate"]) for s in users), p(prices[0]["rate"]), p(prices[-1]["rate"]), p(speed["5 minutes"]), p(speed["1 hour"]), p1(clean["session"]["conversion"]), p1(clean["user"]["conversion"]),
                      f"{v['event_rows'] / 1e6:.1f} million", f"{v['users'] / 1e6:.1f} million"],
         "funnel": [n(viewed), n(carted), n(carted - bought), n(clean["user"]["carters"]), p1(carted / viewed), p1(bought / carted), p1(bought / viewed), *(x for s in users for x in interval(s)),
@@ -216,8 +217,9 @@ def published(r):
         "customers": [*(x for s in users for x in interval(s)[:2]), *(p(k["repeat_rate_30d"]) for k in r["cohorts"] if k["has_full_30_days"]), n(sum(k["first_time_buyers"] for k in r["cohorts"]))],
         "cart_abandonment": [n(sum(a["carts"] for a in out.values())), *(n(a["carts"]) for a in out.values()), *(p1(a["share_of_carts"]) for a in out.values()), *(p(speed[k]) for k in ("5 minutes", "30 minutes", "1 hour", "24 hours")),
                              *(p(a["abandoned_rate"]) for a in r["abandoned_by_price"]), *(p(a["abandoned_value"] / value) for a in r["abandoned_by_price"]), f"{value / 1e6:.1f}M", *returns, n(o["recovered_users"]),
-                             p1(o["return_rate"]), p1(o["recovery_rate_among_returners"]), p1(strict["return_rate"]), p1(strict["recovery_rate_among_returners"])],
-        "product_and_price": [*(x for s in prices for x in interval(s)), *(p1(s["view_to_cart"]) for s in prices),
+                             p1(o["return_rate"]), p1(o["recovery_rate_among_returners"]), p1(strict["return_rate"]), p1(strict["recovery_rate_among_returners"]),
+                             *(p(x["share_of_returners"]) for x in seen), n(sum(x["bought_carted_product"] for x in seen)), p(plain["return_rate"]), n(plain["users"])],
+        "product_and_price": [*(p1(k[x]) for k in r["price_and_type"] for x in ("cart_to_purchase", "expected")), *(x for s in prices for x in interval(s)), *(p1(s["view_to_cart"]) for s in prices),
                               *(f"{p1(q['cart_to_purchase'])} of {n(q['carted'])} carted products" for q in r["price_within_category"] if q["main_category"] in ("electronics", "apparel", "(none)"))],
         "experiment_lab": [p1(e["baseline"]), n(e["n_per_arm_5pct"]), n(2 * e["n_per_arm_5pct"]), n(e["eligible_per_week"]), f"{e['sizes'][1]['weeks_of_traffic']:.1f} weeks", n(missed), "223.21", "125,978", "564", "4.6%"],
         "sql_and_method": [n(v["event_rows"]), n(v["repeated_rows"]), n(events("zero_price")), n(events("no_session")), f"{v['bot_users']} users", n(v["sessions_over_24h"]), n(events("no_category_code")), n(events("no_brand")),

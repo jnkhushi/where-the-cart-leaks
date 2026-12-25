@@ -38,6 +38,14 @@ def quoted(results):
              f"{abs(t['mix']) * 100:.2f} points", f"{abs(t['rate']) * 100:.2f} points", *[f"{s['n_per_arm']:,}" for s in e["sizes"]],
              p0(o.stalled_users["Never bought in the data"] / al.stalled_users), f"({p1(seg.view_to_cart['5. 500 and over'])} against {p1(seg.view_to_cart['1. Under 50'])}",
              p0(min(k["repeat_rate_30d"] for k in r["cohorts"] if k["repeat_rate_30d"])), p0(max(k["repeat_rate_30d"] for k in r["cohorts"] if k["repeat_rate_30d"]))]
+    seen, price = pd.DataFrame(r["return_content"]), pd.DataFrame(r["price_and_type"])
+    gap = lambda k: f"{(price[k].iloc[-1] - price[k].iloc[0]) * 100:.1f}"
+    looked = [f"{seen.users[0] - seen.bought[0]:,}", f"{p0(r['return_comparison'][0]['return_rate'])} ", f"{p0(price.share_in_shared_types[0])} of carts under 50"]
+    core += looked
+    readme = [f"{p0(seen.share_of_returners[0])} looked at a product they had carted, {p0(seen.share_of_returners[1])} looked only", f"and {p0(seen.share_of_returners[2])} at neither",
+               f"predicts {gap('expected')} of the {gap('cart_to_purchase')} points"]
+    brief += [f"| {x.users:,} | {p0(x.share_of_returners)} | {x.bought:,} |" for x in seen.itertuples()]
+    brief += [f"Of the {al.recovered_users:,.0f} buyers, {seen.bought_carted_product.sum():,} bought", f"would be {gap('expected')} points, against {gap('cart_to_purchase')} observed"]
     rd = r["return_definition"][0]
     daily = pd.read_csv(ROOT / "reports" / "tableau" / "daily.csv")
     nov = next(x for x in r["strict_funnel"] if x["month"] == "2019-11" and x["unit"].startswith("product"))
@@ -58,7 +66,7 @@ def quoted(results):
     dq += [f"{tt[k].sum():,}" for k in ("zero_price", "price_2500_plus", "no_category_code", "no_brand", "no_session")]
     dq += [f"{ph[k].sum():,}" for k in ("without_prior_view", "without_prior_cart")]
     dq += [f"| {p1(s['cart_to_purchase'])} | {p1(s['under_100'])} | {p1(s['from_100'])} |" for s in r["sensitivity"][1:]]
-    return {"README.md": core + shares + rows + trend, "reports/brief.md": core + shares + rows + brief + trend, "reports/data_quality.md": dq,
+    return {"README.md": core + shares + readme + rows + trend, "reports/brief.md": core + shares + rows + brief + trend, "reports/data_quality.md": dq,
             "docs/methodology.md": [p0(time["1 hour"]), f"{p1(rd['return_rate'])} return and {p1(rd['recovery_rate_among_returners'])} of them buy, "
                                    f"against {p1(al.return_rate)} and {p1(al.recovery_rate_among_returners)}"]}
 

@@ -53,8 +53,8 @@ HAVING n_carted >= 1000
 ORDER BY dimension, segment;
 
 -- name: price_within_category
--- Is it price, or is it what expensive products happen to be? Each product is ranked against others in the
--- same category (quartiles of the prices people carted), then compared within main category.
+-- Is it price, or is it what expensive products happen to be? Each product is ranked against others of the
+-- same product type (`category_id`, finer than main category; quartiles of the prices people carted). Rows are then totalled by main category.
 -- PERCENT_RANK keeps equal prices in the same quartile, so the result does not depend on row order.
 WITH ranked AS (
     SELECT main_category, bought_strict, 1 + LEAST(3, FLOOR(4 * PERCENT_RANK() OVER (PARTITION BY category_id ORDER BY price)))::INTEGER AS price_quartile
@@ -62,6 +62,21 @@ WITH ranked AS (
 )
 SELECT price_quartile, main_category, COUNT(*) AS carted, AVG(bought_strict::INT) AS cart_to_purchase
 FROM ranked GROUP BY ALL HAVING COUNT(*) >= 500 ORDER BY main_category, price_quartile;
+
+-- name: price_and_type
+-- How much of the price pattern would product type alone predict? `expected` gives every cart the average completion of its own type.
+-- `share_in_shared_types` is the share of the band's carts in types where both the cheapest and the dearest band have at least 100 carts.
+WITH carted AS (
+    SELECT category_id, price_band, bought_strict::INT AS bought FROM segmented WHERE carted_strict
+),
+type AS (
+    SELECT category_id, AVG(bought) AS type_rate,
+           COUNT(*) FILTER (WHERE price_band = '1. Under 50') >= 100 AND COUNT(*) FILTER (WHERE price_band = '5. 500 and over') >= 100 AS is_shared
+    FROM carted GROUP BY category_id
+)
+SELECT price_band, COUNT(*) AS carted, AVG(bought) AS cart_to_purchase, AVG(type_rate) AS expected, AVG(is_shared::INT) AS share_in_shared_types,
+       COUNT(DISTINCT category_id) AS product_types
+FROM carted JOIN type USING (category_id) GROUP BY price_band ORDER BY price_band;
 
 -- name: user_type_within_category
 -- Does the gap between user types hold inside each category, and for products with and without a recorded brand?

@@ -97,7 +97,7 @@ def value(r):
 
 def returns(r):
     o = pd.DataFrame(r["return_opportunity"]).set_index("user_group").loc["All"]
-    steps = [("Left a cart unbought for an hour", o.stalled_users), ("Came back within 7 days", o.returned_users),
+    steps = [("Left a cart unbought for an hour", o.stalled_users), ("Viewed products again within 7 days", o.returned_users),
              ("Came back and bought", o.recovered_users)]
     fig, ax = plt.subplots(figsize=(10.5, 2.9))
     ax.barh(range(3), [v for _, v in steps], height=0.5, color=["#84b9f3", "#338ced", "#1757ac"])
@@ -108,8 +108,8 @@ def returns(r):
     ax.invert_yaxis()
     ax.set_xlim(0, o.stalled_users * 1.12)
     ax.set_xticks([])
-    _finish(fig, "returns", "Most shoppers who leave a cart come back within a week, but few of them buy",
-            "Users with carts from 18–23 November. Bought: the carted product or another in the same category.", 0.80)
+    _finish(fig, "returns", "Most shoppers return to the store after leaving a cart, but few of them buy",
+            "Users with carts from 18–23 November. A return is a view of any product. Bought: the carted product or another in its category.", 0.80)
 
 
 def waterfall(r):
@@ -169,7 +169,7 @@ def summary(r):
     ab, e = r["experiment"], pd.DataFrame(r["scenarios"]).set_index("recovery")
     fig = plt.figure(figsize=(12, 6.75))
     fig.text(0.045, 0.93, "Test a saved-cart reminder for shoppers who come back", fontsize=23, fontweight="semibold", va="top")
-    fig.text(0.045, 0.85, "Shoppers who leave a cart usually return within a week. When they do, most still don't buy.", fontsize=13, color=MUTED, va="top")
+    fig.text(0.045, 0.85, "Shoppers who leave a cart usually return to the store within a week. When they do, most still don't buy.", fontsize=13, color=MUTED, va="top")
     cards = [(pct(s.loc["Visited before", "rate"]), "of products carted by returning visitors\nwho never bought are bought, against "
               + pct(s.loc["Bought before", "rate"]) + "\nfor past buyers"),
              (pct(o.return_rate), "of shoppers with a cart left for an hour\nreturn within 7 days, typically after\nabout "

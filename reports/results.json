@@ -877,6 +877,48 @@
    "cart_to_purchase": 0.3690248565965583
   }
  ],
+ "price_and_type": [
+  {
+   "price_band": "1. Under 50",
+   "carted": 230482,
+   "cart_to_purchase": 0.35051327218611433,
+   "expected": 0.3605717519035154,
+   "share_in_shared_types": 0.06187468001839623,
+   "product_types": 508
+  },
+  {
+   "price_band": "2. 50-100",
+   "carted": 137226,
+   "cart_to_purchase": 0.39343127395683036,
+   "expected": 0.3948459254514177,
+   "share_in_shared_types": 0.18777053911066416,
+   "product_types": 422
+  },
+  {
+   "price_band": "3. 100-200",
+   "carted": 232968,
+   "cart_to_purchase": 0.5016397101747879,
+   "expected": 0.4840024465896158,
+   "share_in_shared_types": 0.5999450568318395,
+   "product_types": 384
+  },
+  {
+   "price_band": "4. 200-500",
+   "carted": 225580,
+   "cart_to_purchase": 0.4879554925082011,
+   "expected": 0.492710582344369,
+   "share_in_shared_types": 0.617829594822236,
+   "product_types": 304
+  },
+  {
+   "price_band": "5. 500 and over",
+   "carted": 140876,
+   "cart_to_purchase": 0.5173343933672165,
+   "expected": 0.521052836319164,
+   "share_in_shared_types": 0.7944575371248473,
+   "product_types": 205
+  }
+ ],
  "user_type_within_category": [
   {
    "main_category": "(none)",
@@ -1620,6 +1662,37 @@
    "value_returned_not_recovered": 10325243.03,
    "average_recovered_price": 206.54354453078304,
    "median_hours_to_return": 22.816666666666666
+  }
+ ],
+ "return_content": [
+  {
+   "looked_at": "1. Carted product",
+   "users": 30791,
+   "share_of_returners": 0.5235229108220693,
+   "bought": 8209,
+   "bought_carted_product": 5948
+  },
+  {
+   "looked_at": "2. Same category only",
+   "users": 11889,
+   "share_of_returners": 0.2021423106350421,
+   "bought": 2228,
+   "bought_carted_product": 0
+  },
+  {
+   "looked_at": "3. Neither",
+   "users": 16135,
+   "share_of_returners": 0.27433477854288874,
+   "bought": 1,
+   "bought_carted_product": 0
+  }
+ ],
+ "return_comparison": [
+  {
+   "user_group": "Viewed, carted nothing",
+   "users": 1051938,
+   "returned_users": 402395,
+   "return_rate": 0.3825272972361489
   }
  ],
  "cohorts": [

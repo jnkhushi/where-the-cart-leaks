@@ -120,3 +120,48 @@ def test_stricter_return_needs_a_view_and_a_full_30_minutes():
     assert stricter_return([before, *early]) == (0, 0)
     assert stricter_return([before, event("2019-11-20 15:00:00", "view", 1, 1, "s2")]) == (1, 0)
     assert stricter_return([before]) == (0, 0)
+
+
+def after_the_cart(rows):
+    con = funnel(rows)
+    db.run_file(con, "01_metric_definitions.sql")
+    db.run_file(con, "03_segment_funnel.sql")
+    return db.run_file(con, "04_time_to_purchase_and_abandoned_cart.sql")
+
+
+def test_return_content_separates_the_carted_product_its_category_and_neither():
+    # Four users cart product 1 (category 1) and return five hours later. Users 1 and 4 see it again, 2 sees another in the category, 3 something else.
+    rows = []
+    for user, product, category in [(1, 1, 1), (2, 2, 1), (3, 9, 7), (4, 1, 1)]:
+        rows += [event("2019-11-20 10:00:00", "view", 1, user, f"a{user}"), event("2019-11-20 10:01:00", "cart", 1, user, f"a{user}"),
+                 event("2019-11-20 15:00:00", "view", product, user, f"b{user}", category=category)]
+    rows += [event("2019-11-20 15:05:00", "purchase", 1, 1, "b1"), event("2019-11-20 15:05:00", "purchase", 2, 2, "b2")]
+    rows += [event("2019-11-20 10:30:00", "view", 1, 3, "a3")]  # under an hour after the cart: not part of the return
+    out = after_the_cart(rows)
+    assert out["return_content"][["looked_at", "users", "bought", "bought_carted_product"]].to_records(index=False).tolist() == [
+        ("1. Carted product", 2, 1, 1), ("2. Same category only", 1, 1, 0), ("3. Neither", 1, 0, 0)]
+    all_users = out["return_opportunity"].set_index("user_group").loc["All"]
+    assert (all_users.returned_users, all_users.recovered_users) == (4, 2)
+
+
+def test_return_comparison_leaves_out_anyone_who_carted_and_needs_an_hour():
+    view = lambda t, user, s: event(t, "view", 1, user, s)
+    rows = [view("2019-11-20 10:00:00", 1, "a"), view("2019-11-20 11:00:00", 1, "b"),    # back after exactly an hour
+            view("2019-11-20 10:00:00", 2, "c"), view("2019-11-20 10:59:59", 2, "d"),    # too soon
+            view("2019-11-20 10:00:00", 3, "e"), view("2019-11-27 10:00:00", 3, "f"),    # too late
+            view("2019-11-20 10:00:00", 4, "g"), event("2019-11-20 10:01:00", "cart", 1, 4, "g"), view("2019-11-21 10:00:00", 4, "h")]
+    r = after_the_cart(rows)["return_comparison"].iloc[0]
+    assert (r.users, r.returned_users) == (3, 1)
+
+
+def test_expected_completion_comes_from_product_type_alone():
+    # Type 1 is cheap and never bought, type 2 is dear and always bought: type predicts the whole gap, and no type holds both bands.
+    rows = []
+    for user in range(1, 5):
+        kind, price = (1, 10.0) if user < 3 else (2, 900.0)
+        rows += [event("2019-11-20 10:00:00", "view", kind, user, f"s{user}", price, kind), event("2019-11-20 10:01:00", "cart", kind, user, f"s{user}", price, kind)]
+        rows += [event("2019-11-20 10:02:00", "purchase", kind, user, f"s{user}", price, kind)] if kind == 2 else []
+    con = funnel(rows)
+    db.run_file(con, "01_metric_definitions.sql")
+    p = db.run_file(con, "03_segment_funnel.sql")["price_and_type"]
+    assert p.cart_to_purchase.tolist() == p.expected.tolist() == [0, 1] and (p.share_in_shared_types == 0).all()

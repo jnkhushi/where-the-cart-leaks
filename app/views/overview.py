@@ -5,17 +5,18 @@ from ui.format import count, pct
 
 r = data.results()
 o, e = r["return_opportunity"][0], r["experiment"]
+again = r["return_content"][0]["share_of_returners"]  # looked at a product they had carted
 missed = o["returned_users"] - o["recovered_users"]
 left, right = st.columns([1.65, 1], gap="large")
 with left:
-    ui.page_title("Shoppers come back to their carts. Most leave again.",
-                  f"After leaving a cart for an hour, {pct(o['return_rate'])} returned within a week, but only {pct(o['recovery_rate_among_returners'])} of those then bought. That return visit is the first place to test a fix.")
+    ui.page_title("Most shoppers return after leaving a cart. Few of them buy.",
+                  f"After leaving a cart for an hour, {pct(o['return_rate'])} returned to the store within a week, but only {pct(o['recovery_rate_among_returners'])} of those then bought. That return visit is the first place to test a fix.")
     ui.funnel([
         (f"{count(o['stalled_users'])} shoppers left a cart unbought for an hour", "Carts from 18–23 November",
          [ui.part("kept", o["returned_users"], "Came back within 7 days", f"{pct(o['return_rate'])} came back"), ui.part("ctx", o["stalled_users"] - o["returned_users"], "No return visit within 7 days", "Did not return")]),
         (f"{count(o['returned_users'])} came back", "",
          [ui.part("kept", o["recovered_users"], "Then bought", f"{pct(o['recovery_rate_among_returners'])} bought"), ui.part("lost", missed, "Came back and did not buy", f"{count(missed)} came back and did not buy")])])
-    ui.text("“Bought” means the carted product or another in its category, within 7 days of the cart.")
+    ui.text(f"“Came back” means viewing any product again. {pct(again)} of those who came back looked at a product they had carted. “Bought” means the carted product or another in its category, within 7 days of the cart.")
 with right, st.container(key="panel_next"):
     ui.heading("Next action: test a saved-cart reminder", "Show returning shoppers their saved products, current prices and one checkout button.")
     st.html(f'<dl class="dl"><dt>Baseline</dt><dd>{pct(e["baseline"], 1)} buy</dd><dt>Worth detecting</dt><dd>5% relative lift, to {pct(e["baseline"] * 1.05, 1)}</dd>'
@@ -31,8 +32,8 @@ speed = {t["band"]: t["share_of_purchases"] for t in r["time_to_purchase"]}
 found = [
     ("Past buyers finish carts at twice the rate of earlier visitors who never bought",
      f"They buy {pct(past.rate)} of the products they cart. New shoppers buy {pct(new.rate)}, and earlier visitors who never bought buy {pct(seen.rate)}.", "customers", "See customers"),
-    ("Cheap products leak more than expensive ones",
-     f"Under 50, {pct(cheap.rate)} of carted products are bought. At 500 and over it is {pct(dear.rate)}. Instalment offers are not the place to start.", "product_and_price", "See product and price"),
+    ("Expensive products are not where carts leak",
+     f"At 500 and over, {pct(dear.rate)} of carted products are bought, against {pct(cheap.rate)} under 50. Product type alone predicts most of that gap. Instalment offers are not the place to start.", "product_and_price", "See product and price"),
     ("Carts are bought in minutes, or usually not at all",
      f"Of carts bought within a week, {pct(speed['5 minutes'])} are bought within 5 minutes and {pct(speed['1 hour'])} within an hour.", "cart_abandonment", "See cart abandonment"),
     ("More than half of carted products are left behind",

@@ -66,12 +66,28 @@ with right:
 
 ui.gap()
 left, right = st.columns(2, gap="large")
+published = data.results()
+with left:
+    ui.heading("What did they look at?", "Every shopper who returned, by what they viewed in the rest of the week. No filter applies here.")
+    seen = published["return_content"]
+    names = {"1. Carted product": "Carted product", "2. Same category only": "Category only", "3. Neither": "Neither"}
+    ui.bars([(names[x["looked_at"]], x["share_of_returners"], pct(x["share_of_returners"]), f"of {count(sum(y['users'] for y in seen))}") for x in seen], top=1)
+    exact, bought = (sum(x[k] for x in seen) for k in ("bought_carted_product", "bought"))
+    ui.text(f"A return is a view of any product, so it does not always mean interest in the cart. Of the {count(bought)} who bought, {count(exact)} bought a product they had carted. The rest bought another in its category.")
+with right:
+    ui.heading("Is that a high return rate?", "Shoppers who viewed a product 1 hour to 7 days later. No cart: viewed products but carted and bought nothing.")
+    o, plain = published["return_opportunity"][0], published["return_comparison"][0]
+    ui.bars([("Left a cart", o["return_rate"], pct(o["return_rate"]), f"of {count(o['stalled_users'])}"), ("No cart", plain["return_rate"], pct(plain["return_rate"]), f"of {count(plain['users'])}")], top=1)
+    ui.note("<b>Many shoppers return without a cart too.</b> People who add to a cart already show more intent, so the gap does not mean the cart brought them back.")
+
+ui.gap()
+left, right = st.columns(2, gap="large")
 with left:
     ui.heading("Later returners buy less often, partly by definition", "Share who bought, by time of first return")
     day = by_hour.groupby(by_hour.index // 24).sum()
     ui.bars([("Within a day" if i == 0 else f"Day {i + 1}", x.bought_after / x.shoppers, pct(x.bought_after / x.shoppers), f"of {count(x.shoppers)}") for i, x in day.iterrows() if x.shoppers >= data.MIN_CARTS], top=.4)
 with right:
-    o, strict = data.results()["return_opportunity"][0], data.results()["return_definition"][0]
+    strict = published["return_definition"][0]
     ui.note("<b>Read this chart with care.</b> Purchases count up to 7 days after the cart, so a shopper who returns on day 7 has under a day left to buy. The chart does not show that a faster reminder would work better.")
     ui.note(f"<b>A stricter definition changes little.</b> Requiring a 30-minute break before the return gives {pct(strict['return_rate'], 1)} returning and {pct(strict['recovery_rate_among_returners'], 1)} of them buying, "
             f"against {pct(o['return_rate'], 1)} and {pct(o['recovery_rate_among_returners'], 1)} in the main analysis.")

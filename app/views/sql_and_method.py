@@ -24,6 +24,8 @@ QUERIES = {
     "Where do products leak?": ("02_funnel_strict.sql", "strict_funnel", "How many viewed products reach the cart and are then bought, in order?"),
     "Who completes carts?": ("03_segment_funnel.sql", "segment_funnel", "The same funnel for each category, price band, brand tier and customer type."),
     "Do shoppers return?": ("04_time_to_purchase_and_abandoned_cart.sql", "return_opportunity", "Of the shoppers with a stalled cart, how many return within 7 days, and how many of those buy?"),
+    "What do they view?": ("04_time_to_purchase_and_abandoned_cart.sql", "return_content", "When shoppers return, do they look at a product they had carted, only its category, or neither?"),
+    "Is it price?": ("03_segment_funnel.sql", "price_and_type", "How much of the price pattern would product type alone predict?"),
     "Do the findings hold?": ("07_sensitivity_and_validation.sql", "sensitivity", "The headline rate again, under other reasonable choices."),
 }
 pick = filters.switch("Question", {k: k for k in QUERIES}, "pick_sql", hidden=True)
@@ -51,7 +53,7 @@ ui.gap()
 ui.heading("Definitions and limits")
 for title, body in [
     ("Customer types", "Set on the day of each event. Bought before: purchased on an earlier day in the data. Visited, never bought: seen on an earlier day without a purchase. New: not seen since 1 October, so at least 38 days."),
-    ("Abandoned, stalled and returned", "Abandoned: not bought within 7 days, and nothing else in the category bought instead. Stalled: still unbought after an hour. Returned: any product view from 1 hour to 7 days after the first stalled cart."),
+    ("Abandoned, stalled and returned", "Abandoned: not bought within 7 days, and nothing else in the category bought instead. Stalled: still unbought after an hour. Returned: a view of any product, not only the carted one, from 1 hour to 7 days after the first stalled cart."),
     ("Intervals", "95% intervals allow for one shopper carting many products. Single segments use a bootstrap that resamples users 2,000 times. Combined filters use a formula that agrees with it closely. Intervals are narrow because the data is large. They do not cover season, missing logging or other bias."),
     ("What the data does not contain", "Order IDs, devices, traffic sources, locations, currency, removed cart items, stock, delivery cost and checkout steps. Shopping before 1 October is unseen."),
     ("Reproduce it", "The repository has the full pipeline, tests and pinned versions. A full run downloads 4.6 GB and needs about 20 GB of free disk. This app reads only small summary tables.")]:

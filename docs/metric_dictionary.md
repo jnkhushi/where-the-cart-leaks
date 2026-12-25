@@ -38,7 +38,10 @@ A user rate also grows with the length of the period, so user rates from periods
 | **Abandoned cart** | Carted products not bought within 7 days, and no other product of the same category bought from 1 day before to 7 days after | Same as above | User and product | 7 days | No cart-removal event, so removal cannot be seen |
 | **Abandoned-cart GMV** | Sum of price at first cart, over abandoned carts | – | Currency | 7 days | One unit per product. A ceiling, not recoverable revenue |
 | **Time to purchase** | Seconds from first cart to first later purchase | Carts bought within 7 days | User and product | 7 days | – |
-| **Return rate after a stalled cart** | Users with a product view 1 hour to 7 days after the cart | Users with a cart unbought after 1 hour | User | 7 days | Views only; no app or device information |
+| **Return rate after a stalled cart** | Users with a product view 1 hour to 7 days after the cart | Users with a cart unbought after 1 hour | User | 7 days | Counts a view of any product, not only the carted one. A product counts once per session, at its first view. No app or device information |
+| **What returners viewed** | Returners who viewed a carted product; or only its category; or neither | Users who returned | User | From the return to 7 days after the cart | Later views count, not only the first visit |
+| **Return rate without a cart** | Users with another product view 1 hour to 7 days after their first | Users who viewed on 18–23 November but neither carted nor bought on those days | User | 7 days | A reference level. These users show less intent, so the gap is not an effect of carting |
+| **Expected completion by price band** | Sum of the average cart-to-purchase rate of each cart's product type | Products carted after a view, in the price band | Product in a session | Same session | Clean window. Credits product type with anything it shares with price |
 | **Recovery rate among returners** | Of those, users who buy the product or another in its category, after returning | Users who returned | User | 7 days from the cart | Baseline for the proposed test |
 | **Weekly first-purchase cohort** | Users grouped by the week (Monday start) of their first purchase in the data | – | User | From 1 October | Earlier history is unseen, so early cohorts include long-standing customers |
 | **30-day repeat purchase rate** | Buyers with a purchase on a later day, 1–30 days after the first | Buyers in the cohort | User | 30 days | Reported only when every member has 30 days of follow-up |
@@ -49,6 +52,7 @@ A user rate also grows with the length of the period, so user rates from periods
 | Segment | Construction |
 |---|---|
 | Category | First part of `category_code`; missing codes are kept as "(none)" |
+| Product type | `category_id`, finer than category (641 types have carts in the clean window). Used to separate price from the kind of product |
 | Price band | Price when carted (or viewed): under 50, 50–100, 100–200, 200–500, 500 and over. The upper limit belongs to the next band |
 | Brand tier | Top 5 brands by purchase value in the clean window; other named brands; no brand recorded |
 | User type | On the day of the event. **Bought before:** purchased on an earlier day in the data. **Visited before:** seen on an earlier day, no purchase. **New:** not seen since 1 October, at least 38 days |

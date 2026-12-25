@@ -35,12 +35,16 @@ SIZING = [
     MD("## Who leaks?\n\nIntervals resample users, because one user's carts are not independent."),
     PY("s = T('segments'); s[s.dimension.isin(['user_type', 'price_band', 'brand_tier'])][['dimension', 'segment', 'n_carted', 'rate', 'lo', 'hi']]"),
     PY("T('gaps')"),
-    MD("**Is it price, or category?** Products ranked by price within their own category. If price itself were the problem, completion would fall from quartile 1 to 4."),
+    MD("**Is it price, or product type?** Each cart is ranked by price within its own product type (`category_id`). If price itself were the problem, completion would fall from quartile 1 to 4."),
     PY("T('price_within_category').pivot(index='main_category', columns='price_quartile', values='cart_to_purchase')"),
+    MD("The other way round: `expected` is what each price band would complete at if every cart had the average rate of its product type."),
+    PY("T('price_and_type')"),
     MD("**Does the shopper gap survive within category?** Yes, for past buyers, everywhere."),
     PY("u = T('user_type_within_category').groupby(['main_category', 'user_type'])[['carted', 'bought']].sum()\nu = u[u.carted >= 300]\n(u.bought / u.carted).unstack().dropna()"),
     MD("## What happens after the cart?"),
     PY("display(T('time_to_purchase'), T('abandoned_value'), T('return_opportunity').T)"),
+    MD("A return is a view of any product. What did returning shoppers look at, and how often do shoppers without a cart return?"),
+    PY("display(T('return_content'), T('return_comparison'))"),
     MD("## Scenarios\n\n`value_per_week = returned and did not buy x share won back x 7/6 x average price of purchases returners make`. The shares are assumptions."),
     PY("T('scenarios')"),
     MD("## Sample size\n\nBaseline measured from shoppers who came back. Weeks of traffic uses the measured, peak-season rate."),
@@ -55,6 +59,6 @@ if __name__ == "__main__":
         for i, cell in enumerate(nb.cells):
             cell["id"] = f"cell-{i:02d}"
         path = ROOT / "notebooks" / f"{name}.ipynb"
-        NotebookClient(nb, timeout=120, resources={"metadata": {"path": str(path.parent)}}).execute()
+        NotebookClient(nb, timeout=120, record_timing=False, resources={"metadata": {"path": str(path.parent)}}).execute()
         nbf.write(nb, path)
         print("Executed", path.name)

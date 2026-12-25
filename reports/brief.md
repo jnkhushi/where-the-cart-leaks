@@ -4,9 +4,9 @@
 
 ## 1. Summary and decision
 
-**Test a saved-cart reminder on the first return visit.** Shoppers who leave a cart mostly come back (59% within a week, typically after about 23 hours), but only 18% of those who
+**Test a saved-cart reminder on the first return visit.** Shoppers who leave a cart mostly return to the store (59% within a week, typically after about 23 hours), but only 18% of those who
 return buy. The biggest gap between groups is between past buyers, who buy 62% of what they cart, and earlier visitors who have never bought, who buy 30%.
-Expensive carts are not the problem: they convert better than cheap ones.
+Expensive products are not where carts leak.
 
 The test needs 29,665 shoppers per group to detect a 5% relative lift. It has been designed, not run.
 
@@ -53,7 +53,7 @@ Most products are lost before the cart, which is normal browsing. The cart step 
   and past buyers lead in every category.
 - **Category:** electronics carts complete at 53%; every other category is between 35% and 43%.
 - **Brand:** the top five brands complete at 53%, other brands at 39%, and products with no recorded brand at 37%.
-- **Price:** 35% under 50, rising to 52% at 500 and over.
+- **Price:** 35% under 50, rising to 52% at 500 and over. Product type alone predicts most of this. If every cart completed at the average rate of its product type, the gap would be 16.0 points, against 16.7 observed.
 
 **Repeat purchase.** Among buyers first seen in the four weeks with full follow-up, 32% to 42% bought again on another day within 30 days. The rate falls with each cohort. That is expected
 even if nothing changed: the data starts on 1 October, so the first weeks collect the store's most frequent customers.
@@ -62,7 +62,7 @@ even if nothing changed: the data starts on 1 October, so the first weeks collec
 
 | Hypothesis | What would refute it | Result | Limits |
 |---|---|---|---|
-| H1. Expensive products leak more | Equal or higher completion at high prices | **Not supported at the cart.** 52% at 500 and over against 35% under 50. Within a category, price quartiles usually differ by a few points, in no consistent direction. View-to-cart is lower at 500 and over (3.9% against 5.4% under 50), but does not fall steadily with price | Price bands differ in products; 76% of carts at 500 and over are smartphones |
+| H1. Expensive products leak more | Equal or higher completion at high prices | **Not supported at the cart.** 52% at 500 and over against 35% under 50. Within a product type, price quartiles usually differ by a few points, in no consistent direction. View-to-cart is lower at 500 and over (3.9% against 5.4% under 50), but does not fall steadily with price | Price bands differ in products; 76% of carts at 500 and over are smartphones. Only 6% of carts under 50 are in a product type that also has at least 100 carts at 500 and over, so price and type cannot be fully separated |
 | H2. Expensive carts hold more of the abandoned value | A value share close to their share of carts | **Supported.** 14% of carts, 50% of abandoned value | Follows partly from arithmetic: expensive items are worth more |
 | H3. New and returning users differ | Overlapping rates, or a gap that vanishes within category | **Supported.** Holds in every category for past buyers | Past buyers may simply have more intent. History before October is unseen |
 | H4. Missing brand or category goes with weaker conversion | No gap at the same category mix | **Supported as an association.** 8.5 points for brand, 6.6 at the same category mix. Products with no category code complete at 37% | Unbranded products may differ in quality or stock |
@@ -86,6 +86,17 @@ Carts from 18–23 November left 25.5M unbought after 7 days, in the data's unst
 
 The reachable group is smaller: **48,377 shoppers who returned within a week and did not buy.**
 
+A return is a view of any product, so it does not always mean interest in the cart:
+
+| What returning shoppers viewed | Shoppers | Share | Bought |
+|---|---|---|---|
+| A product they had carted | 30,791 | 52% | 8,209 |
+| Only its category | 11,889 | 20% | 2,228 |
+| Neither | 16,135 | 27% | 1 |
+
+The reminder has its strongest case among the 22,582 who looked at a carted product again and did not buy. Bought means the carted product or another in its category, so the last row is near zero almost by definition.
+Of the 10,438 buyers, 5,948 bought a product they had carted. For scale, 38% of shoppers who viewed products but carted nothing also returned within a week. They show less intent, so the gap to 59% is not an effect of carting.
+
 Value per week = shoppers × share won back × 7/6 (six days to a week) × 223.21 (average price of the purchases returning shoppers make)
 
 | Share won back (scenario) | Extra buyers per week | Value per week | Relative lift this implies |
@@ -107,7 +118,7 @@ The first row implies a 4.6% lift, slightly below the 5% the test is sized to de
 
 **Why it is plausible.** Purchases happen fast when the cart is in front of the shopper, and return visits already happen, so no email or advert is needed. That is reasoning, not proof.
 
-**Main risks.** The store may already show something similar. The card may bring forward purchases that would have happened anyway, or annoy people who are only browsing.
+**Main risks.** The store may already show something similar. The card may bring forward purchases that would have happened anyway, or annoy people who are only browsing: 27% of returning shoppers looked at neither the carted product nor its category.
 
 **Still unknown.** Why shoppers leave. Delivery cost, stock and checkout errors are not in the data. Five short user interviews and a check of the current return experience should come before building.
 
